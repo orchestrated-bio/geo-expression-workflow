@@ -1,5 +1,7 @@
 # GEO Expression Workflow
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24792796.svg)](https://doi.org/10.5281/zenodo.24792796)
+
 Validated agentic skills, reproducible Python/R runtime, benchmark datasets, and worked clinical examples accompanying our white paper **[How to trust AI for bioinformatics](whitepaper/whitepaper.md)** ([PDF](whitepaper/How-to-Trust-AI-for-Bioinformatics.pdf)).
 
 ## What is in this repository
@@ -31,4 +33,4 @@ python3 -m unittest workflow/evaluations/test_workflow.py
 
 Free for personal, educational, and non-commercial research use under the [PolyForm Noncommercial License 1.0.0](LICENSE) (code and workflow skills) and CC BY-NC 4.0 (white paper text and figures). Commercial use requires a separate license from [Orchestrated Biosciences](https://orchestrated.bio) ([DrugAdopt](https://orchestrated.bio/drugadopt)).
 
-Citation metadata is provided in [CITATION.cff](CITATION.cff).
+Citation metadata is provided in [CITATION.cff](CITATION.cff) (Zenodo DOI: [10.5281/zenodo.24792796](https://doi.org/10.5281/zenodo.24792796)).

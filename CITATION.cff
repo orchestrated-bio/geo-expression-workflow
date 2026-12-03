@@ -3,6 +3,7 @@ message: "If you use this workflow, benchmark dataset, or white paper, please ci
 title: "How to trust AI for bioinformatics: Validated agentic workflows for public GEO gene expression analysis"
 type: software
 version: "1.0.0"
+doi: "10.5281/zenodo.24792796"
 date-released: "2026-12-03"
 authors:
   - family-names: Nesta
