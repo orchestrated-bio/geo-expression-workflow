@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this workflow, benchmark dataset, or white paper, please cite it as below."
+title: "How to trust AI for bioinformatics: Validated agentic workflows for public GEO gene expression analysis"
+type: software
+version: "1.0.0"
+date-released: "2026-12-03"
+authors:
+  - family-names: Nesta
+    given-names: Alex
+    affiliation: "Orchestrated Biosciences"
+    orcid: "https://orcid.org/0000-0002-7044-9319"
+  - family-names: Cruz
+    given-names: Noel
+    affiliation: "Orchestrated Biosciences"
+  - family-names: Narayan
+    given-names: Prakash
+    affiliation: "Orchestrated Biosciences"
+repository-code: "https://github.com/orchestrated-bio/geo-expression-workflow"
+url: "https://orchestrated.bio/drugadopt"
+license: "PolyForm-Noncommercial-1.0.0"
+keywords:
+  - bioinformatics
+  - RNA-seq
+  - gene expression
+  - NCBI GEO
+  - AI agents
+  - quality control
+  - reproducibility
+  - DrugAdopt

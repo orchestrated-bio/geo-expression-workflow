@@ -1,0 +1,6 @@
+unit	denominator	numerator	pc1_shift	pc2_shift	pc_distance	pair_corr_all	pair_corr_top500	iqr_diff	sex_denominator	sex_numerator	sex_concordant	qc_flag
+1	GSM4057463	GSM4057465	48.078	11.047	49.331	0.6935	0.799	0.019	male	male	TRUE	ok
+2	GSM4057472	GSM4057474	47.623	22.947	52.863	0.5343	0.7366	0.049	male	male	TRUE	ok
+3	GSM4057476	GSM4057478	62.439	17.893	64.953	0.5388	0.7473	0.027	male	male	TRUE	ok
+4	GSM4057481	GSM4057483	68.543	-3.283	68.621	0.5634	0.8416	0.02	male	male	TRUE	ok
+5	GSM4057387	GSM4057389	79.495	1.407	79.507	0.6998	0.8789	0.012	male	male	TRUE	ok

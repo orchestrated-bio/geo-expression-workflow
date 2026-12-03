@@ -1,0 +1,7 @@
+"sample"	"unit"	"label"	"group"	"source"	"disposition"
+"GSM8021683"	"B"	"pre"	"denominator"	"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE253495&targ=gsm&form=text&view=brief"	"included"
+"GSM8021684"	"B"	"post"	"numerator"	"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE253495&targ=gsm&form=text&view=brief"	"included"
+"GSM8021685"	"C"	"pre"	"denominator"	"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE253495&targ=gsm&form=text&view=brief"	"included"
+"GSM8021686"	"C"	"post"	"numerator"	"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE253495&targ=gsm&form=text&view=brief"	"included"
+"GSM8021687"	"D"	"pre"	"denominator"	"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE253495&targ=gsm&form=text&view=brief"	"included"
+"GSM8021688"	"D"	"post"	"numerator"	"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE253495&targ=gsm&form=text&view=brief"	"included"

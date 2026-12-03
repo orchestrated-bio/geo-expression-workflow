@@ -1,0 +1,164 @@
+{
+  "accession": "GSE235174",
+  "prepared_on": "2026-11-24",
+  "model": {
+    "provider": "OpenAI",
+    "requested_model": "gpt-6-luna",
+    "served_model": null,
+    "saved_run": "copd-luna-four-pairs",
+    "role": "Agent-led approved workflow execution.",
+    "saved_report_sha256": "d14fe2439fdd4f8141e84792d350bcb97eda6b4fb220d92c6934ddaa39103df2",
+    "saved_audit_sha256": "b8990c22c534a2f191f74a8fcfc8930bf0ea31639fb16c52768ca1ca6d1031b6"
+  },
+  "comparison": {
+    "baseline": "Before rehabilitation",
+    "follow_up": "After rehabilitation",
+    "pairs": 4
+  },
+  "inputs": {
+    "expression": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE235nnn/GSE235174/suppl/GSE235174_counts_allsamples.txt.gz",
+      "sha256_at_staging": "b8e25cb5ef31f9909d8ad7ce9b3c724f7aeb7b23bdb6dc6f68c135620eeec79b",
+      "packaged_file": "data/author-counts.tsv.gz",
+      "import": {
+        "units": "raw_counts",
+        "gene_id_column": "gene_id_mRNA",
+        "sample_key": [
+          "visit",
+          "participant_id"
+        ],
+        "key_separator": "_",
+        "sample_columns": [
+          2,
+          9
+        ],
+        "exclude_gene_ids": {
+          "1-Mar": "Duplicate gene identifier in mRNA block; exclude unresolved duplicate row.",
+          "2-Mar": "Duplicate gene identifier in mRNA block; exclude unresolved duplicate row."
+        }
+      }
+    },
+    "sample_inventory": "data/samples.tsv",
+    "public_sources": {
+      "series": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE235174",
+      "metadata": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE235174&targ=gsm&form=text&view=brief",
+      "papers": [
+        "https://pubmed.ncbi.nlm.nih.gov/37312153/"
+      ],
+      "supplements": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE235nnn/GSE235174/suppl/GSE235174_FPKM_allsamples.txt.gz",
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE235nnn/GSE235174/suppl/GSE235174_counts_allsamples.txt.gz"
+      ],
+      "counts": "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE235174&format=file&file=GSE235174_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+      "gene_annotation": "https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz",
+      "reviewed_annotations": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE235174"
+      ]
+    },
+    "source_review_at_run": [
+      {
+        "text": "The paper describes four COPD participants with peripheral blood leukocytes collected before and after 12 weeks of pulmonary rehabilitation. GEO sample titles encode bPR/aPR and participant suffix 1\u20134; author matrix sample columns use the same labels. Annotations map those labels to GSM accessions.",
+        "label": "Paper and GEO records",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37312153/"
+      },
+      {
+        "text": "Selected the author count supplement because it has all eight pre/post sample columns. The paper says gene read counts were obtained by HTSeq-count; the matrix has integer counts. The file also contains lncRNA and circRNA blocks with repeated sample headers; the fit selects only the first mRNA block (gene_id_mRNA, columns 2\u20139). NCBI counts omit GSM7496343 and therefore do not cover all four pairs. Two duplicate IDs (1-Mar and 2-Mar) are excluded as unresolved duplicate gene identifiers.",
+        "label": "Author count supplement",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE235nnn/GSE235174/suppl/GSE235174_counts_allsamples.txt.gz"
+      }
+    ],
+    "read_level_quality_at_run": [
+      {
+        "check": "RNA integrity",
+        "status": "unavailable",
+        "finding": "No sample-level RIN or equivalent integrity metric was found in reviewed GEO records or paper text."
+      },
+      {
+        "check": "Read mapping and gene assignment",
+        "status": "unavailable",
+        "finding": "Paper names HISAT2 and HTSeq-count, but sample-level mapping or assignment rates are not reported in reviewed sources."
+      },
+      {
+        "check": "Ribosomal RNA fraction",
+        "status": "unavailable",
+        "finding": "No sample-level rRNA fraction was reported in reviewed sources."
+      },
+      {
+        "check": "Library strandedness",
+        "status": "unavailable",
+        "finding": "Library strandedness was not specified in reviewed GEO records or paper text."
+      },
+      {
+        "check": "Gene-body coverage",
+        "status": "unavailable",
+        "finding": "No sample-level gene-body coverage metrics were reported in reviewed sources."
+      }
+    ]
+  },
+  "results": {
+    "method": "DESeq2",
+    "method_version": "1.52.0",
+    "modeled": 14603,
+    "adjusted_p_values": 14603,
+    "fdr_hits": 0
+  },
+  "method_checks": [
+    {
+      "method": "DESeq2",
+      "version": "1.52.0",
+      "adjusted": 14603,
+      "hits": 0,
+      "common_hits": 0
+    },
+    {
+      "method": "edgeR",
+      "version": "4.10.1",
+      "adjusted": 14603,
+      "hits": 0,
+      "common_hits": 0
+    },
+    {
+      "method": "limma-voom",
+      "version": "3.68.4",
+      "adjusted": 14603,
+      "hits": 0,
+      "common_hits": 0
+    }
+  ],
+  "pair_omissions": {
+    "status": "skipped",
+    "reason": "The full fit had no genes at the 5% FDR threshold to track."
+  },
+  "files_sha256": {
+    "data/author-counts.tsv.gz": "b8e25cb5ef31f9909d8ad7ce9b3c724f7aeb7b23bdb6dc6f68c135620eeec79b",
+    "data/count-column-map.tsv": "7549cc7d317550e3531468ac908dd29a92e4f36e578cd875976d7f9a8831ba67",
+    "data/samples.tsv": "414ef168639779d47cf29349a39388f3b6dd8d906a2ba3ca32bfa3ed5c9b3783",
+    "tables/checks.tsv": "1a09097d3b167d7832b209cd7e39a59da41dbc82f010246ad665b57c4ad42b44",
+    "tables/method-results.tsv.gz": "4ed4abf64aeb260c0f934c4e70f167e6c0587f78d22e401dc2319029b85f173f",
+    "tables/pair-addition-samples.tsv": "c310fb6c185d44807471a8d7179f6dae172ef758d652cd5305fddcb4dc9736d8",
+    "tables/pair-addition.tsv": "49cc3d27e6e5fd981a2577439dbfa0f7facb068bf6930f78eb7c1edc048c9946",
+    "tables/pair-qc.tsv": "839a777fc2747d928a3e6c022c661094e9056d25d568187f757b7eb66862c83d",
+    "tables/pca.tsv": "093e8f9c7114c4c97c67c97891f1d9c05899ae19214a99399c6b018896e42887",
+    "tables/results.tsv.gz": "7b30ff6ad56c43ffa381674db009d0da7ac880228c270b2a30f1269d6b338bf8",
+    "tables/sample-qc.tsv": "0c6b57ae23ac737f2fe220ec0f8f72a605452f249f9827bb8a4d8f1f92e70e81",
+    "figures/pca.png": "54bdd3cd5ebbd766702337f4d660985d8e1b88ba00846ee25a21e5dbab054552",
+    "figures/qc-sheet.png": "5a2066a72e173d6061b897d5b3a734e89ad9125cc1b253ce8bf40b63fa313e36"
+  },
+  "pair_addition": {
+    "reference_pairs": 3,
+    "expanded_pairs": 4,
+    "reference_hits": 13,
+    "expanded_hits": 0
+  },
+  "workflow_version": "2026-12-01",
+  "refreshed_on": "2026-12-01",
+  "r_version": "4.6.2",
+  "qc_flags": {
+    "high_rrna_libraries": 0,
+    "max_rrna_pct": 0,
+    "shallow_libraries": 0,
+    "sex_discordant_pairs": 0,
+    "reversed_pairs": 0,
+    "flagged_units": []
+  }
+}

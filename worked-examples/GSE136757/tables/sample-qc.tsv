@@ -1,0 +1,11 @@
+sample	group	unit	role	probes_total	median_log2	iqr_log2	xist_log2	y_chr_log2	inferred_sex
+GSM4057463	Baseline	1	denominator	54675	3.841	6.046	2.198	11.547	male
+GSM4057465	Week 4	1	numerator	54675	3.886	6.065	2.67	11.731	male
+GSM4057472	Baseline	2	denominator	54675	3.823	6.05	2.197	11.576	male
+GSM4057474	Week 4	2	numerator	54675	3.826	6.001	2.197	11.676	male
+GSM4057476	Baseline	3	denominator	54675	3.844	6.062	2.168	11.703	male
+GSM4057478	Week 4	3	numerator	54675	3.891	6.035	2.308	11.65	male
+GSM4057481	Baseline	4	denominator	54675	3.851	6.061	2.197	11.571	male
+GSM4057483	Week 4	4	numerator	54675	3.861	6.041	2.307	11.904	male
+GSM4057387	Baseline	5	denominator	54675	3.781	6.027	2.168	11.576	male
+GSM4057389	Week 4	5	numerator	54675	3.869	6.015	3.271	11.507	male

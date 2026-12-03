@@ -1,0 +1,13 @@
+sample	group	unit	role	count_total	genes_detected	rrna_pct	mt_rrna_pct	non_rrna_millions	xist_cpm	y_chr_cpm	inferred_sex
+GSM7977906	Pre	DB02	denominator	42313632	19034	11.43	0.8	37.478	74.04	0	female
+GSM7977907	Post	DB02	numerator	46077381	20279	6.26	1.04	43.195	176.2	0	female
+GSM7977908	Pre	DB04	denominator	31555609	23821	9.91	0.9	28.429	602.9	0	female
+GSM7977909	Post	DB04	numerator	39509319	26018	6.94	1.81	36.768	398.84	0	female
+GSM7977910	Pre	DB05	denominator	30682984	24250	10.91	0.69	27.336	469.48	0	female
+GSM7977911	Post	DB05	numerator	44601782	22247	7.65	1.2	41.19	166.38	0	female
+GSM7977913	Pre	DB07	denominator	37521125	22006	11.05	0.59	33.374	360.09	0	female
+GSM7977915	Post	DB07	numerator	38176291	20315	5.7	0.81	36.001	284.18	0	female
+GSM7977916	Pre	DB08	denominator	27176043	21345	4.06	1.91	26.073	620.22	0	female
+GSM7977918	Post	DB08	numerator	34879165	16338	6.46	5.44	32.627	138.22	0	female
+GSM7977920	Pre	DB09	denominator	35783290	24985	21.71	0.6	28.016	406.14	0	female
+GSM7977921	Post	DB09	numerator	37435256	22687	8.18	1.69	34.374	325.47	0	female

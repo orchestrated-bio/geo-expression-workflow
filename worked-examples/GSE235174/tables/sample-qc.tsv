@@ -1,0 +1,9 @@
+sample	group	unit	role	count_total	genes_detected	rrna_pct	mt_rrna_pct	non_rrna_millions	xist_cpm	y_chr_cpm	inferred_sex
+GSM7496342	bPR	1	denominator	12581487	15083	0	0	12.581	NA	774.31	indeterminate
+GSM7496346	aPR	1	numerator	14583027	14673	0	0	14.583	NA	536.45	indeterminate
+GSM7496344	bPR	3	denominator	16052500	15064	0	0	16.052	NA	533.25	indeterminate
+GSM7496348	aPR	3	numerator	12670470	14987	0	0	12.67	NA	703.6	indeterminate
+GSM7496345	bPR	4	denominator	21263201	15202	0	0	21.263	NA	580.72	indeterminate
+GSM7496349	aPR	4	numerator	13930385	15006	0	0	13.93	NA	745.78	indeterminate
+GSM7496343	bPR	2	denominator	13244581	14973	0	0	13.245	NA	648.11	indeterminate
+GSM7496347	aPR	2	numerator	11534156	15164	0	0	11.534	NA	745.18	indeterminate

@@ -1,0 +1,50 @@
+---
+title: "GEO gene expression analysis"
+format:
+  revealjs:
+    embed-resources: true
+    theme: simple
+execute:
+  echo: false
+---
+
+```{r}
+source("report-data.R")
+```
+
+## Study and comparison
+
+`r cohort$accession` · `r cohort$title`
+
+```{r}
+knitr::kable(read_result("checks.tsv"))
+```
+
+```{r}
+#| results: asis
+addition <- summary$pair_addition
+if (!is.null(addition$genes)) {
+  cat("## Adding complete pairs\n\n",
+      "Both ", summary$method, " fits used the same author counts and ", format(addition$genes, big.mark = ","), " genes.\n\n",
+      "- ", addition$reference_pairs, " pairs · ", addition$reference_hits, " genes at 5% FDR\n",
+      "- ", addition$expanded_pairs, " pairs · ", addition$expanded_hits, " genes at 5% FDR\n\n", sep = "")
+  if (addition$tracked > 0L) cat("![Within-pair changes for the tracked genes](pair-addition.png){height=390}\n\n")
+}
+```
+
+## Expression heat map
+
+```{r}
+#| results: asis
+if (isTRUE(summary$heatmap)) {
+  cat("![](heatmap.png){height=520}\n")
+} else {
+  cat(if (summary$status == "hold") summary$reason else "No genes had an estimable test.")
+}
+```
+
+## What to review
+
+- Inspect the sample decisions and comparison.
+- Check the count QC and reported model.
+- Evaluate the gene results on independent data before calling a response biomarker.

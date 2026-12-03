@@ -1,0 +1,57 @@
+{
+  "accession": "GSE138485",
+  "workflow_version": "2026-12-01",
+  "pairs": 32,
+  "modeled": 31154,
+  "adjusted": 25718,
+  "deseq2_hits": 13138,
+  "deseq2_up": 6085,
+  "deseq2_down": 7053,
+  "edger_hits": 13663,
+  "limma_voom_hits": 12845,
+  "all_three_same_direction": 11515,
+  "spearman_deseq2_edger": 0.91448817,
+  "excl_zfh028_deseq2_hits": 13446,
+  "pca_variance": [
+    43.3425074,
+    12.40140935
+  ],
+  "count_total_range": [
+    15242199,
+    27583573
+  ],
+  "genes_detected_range": [
+    22368,
+    27275
+  ],
+  "qc_flags": {
+    "high_rrna_libraries": 0,
+    "max_rrna_pct": 1.85,
+    "shallow_libraries": 0,
+    "sex_discordant_pairs": 1,
+    "reversed_pairs": 1,
+    "flagged_units": [
+      "zfh028",
+      "zfh018"
+    ]
+  },
+  "versions": {
+    "R": "4.6.2",
+    "DESeq2": "1.52.0",
+    "edgeR": "4.10.1",
+    "limma": "3.68.4",
+    "fgsea": "1.38.0",
+    "msigdbr": "26.1.0"
+  },
+  "files_sha256": {
+    "tables/hallmark-results.tsv": "0c5fc799633982f81a76370fa47c05b3740261c805bbb0d91056606cb7236fa3",
+    "tables/method-results.tsv.gz": "0781e512ade40d95f20b631b9fff3e110b2d3c1f1ce82f638948bece18fb0d31",
+    "tables/pair-qc.tsv": "d688f3327dd79519f5fe31faa8fd72e6cee90d5842badc8392191e3b01517b60",
+    "tables/pca.tsv": "d4114ebb063ded3e554f80aa1038b1cdc9dc4063046cc411f6a9d199c21d4e7e",
+    "tables/results.tsv.gz": "eb04324270e4ec782b503a23b52fb33b48572027baf7ff0c12adc9c16f5e9983",
+    "tables/sample-qc.tsv": "d4f3c687d6c924d910e5b0dde4b97d019ab6cca128069ada0dd940a9dce5519e",
+    "figures/pca.png": "c093f49aebde6e4e62c92a4c45ddbe3fd9fabb0b71795c25d0d22b3674fbebf5",
+    "figures/qc-sheet.png": "4be70ad333cb798a5dc55295473fd0955d4d210f48a9b014c25ba5e77764fa91",
+    "figures/volcano.png": "10d5105cd601e5c62df70d144a249841dd3fbc5aa9b63f561577e59a1ddfa017"
+  }
+}

@@ -1,0 +1,7 @@
+unit	denominator	numerator	pc1_shift	pc2_shift	pc_distance	pair_corr_all	pair_corr_top500	depth_ratio	min_count_millions	max_rrna_pct	sex_denominator	sex_numerator	sex_concordant	qc_flag
+DB02	GSM7977906	GSM7977907	0.961	-1.815	2.054	0.0407	0.2842	1.09	42.31	11.43	female	female	TRUE	ok
+DB04	GSM7977908	GSM7977909	64.563	9.564	65.268	0.4252	0.6763	1.25	31.56	9.91	female	female	TRUE	ok
+DB05	GSM7977910	GSM7977911	7.587	-16.574	18.228	0.4655	0.4332	1.45	30.68	10.91	female	female	TRUE	ok
+DB07	GSM7977913	GSM7977915	7.804	-8.107	11.253	0.442	0.5522	1.02	37.52	11.05	female	female	TRUE	ok
+DB08	GSM7977916	GSM7977918	77.277	-30.93	83.237	0.3439	0.5856	1.28	27.18	6.46	female	female	TRUE	ok
+DB09	GSM7977920	GSM7977921	52.306	-12.369	53.749	0.6565	0.868	1.05	35.78	21.71	female	female	TRUE	ok

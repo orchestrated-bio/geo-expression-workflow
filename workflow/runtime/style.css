@@ -1,0 +1,38 @@
+:root { --ink: #161d19; --green: #155e4a; }
+body { color: var(--ink); }
+.quarto-title h1 { letter-spacing: -.045em; }
+a { color: var(--green); }
+h2 { letter-spacing: -.026em; }
+table { font-variant-numeric: tabular-nums; }
+.cell-output-display:has(.table) { overflow-x: auto; }
+
+.pca-interactive { --rust: #97472b; margin-bottom: 1rem; }
+.pca-interactive svg { display: block; width: 100%; max-width: 42rem; margin: auto; }
+.pca-interactive svg text { fill: var(--ink); font-size: 14px; }
+.pca-grid { stroke: #e0e6e2; }
+.pca-link { visibility: hidden; stroke: #aab4ad; stroke-width: 1; }
+.show-pair-links .pca-link, .pca-link.is-selected { visibility: visible; }
+.pca-link.is-selected { stroke: var(--ink); stroke-width: 2.5; }
+.pca-point { cursor: pointer; opacity: .78; }
+.pca-point.is-selected { opacity: 1; stroke: var(--ink); stroke-width: 2; }
+.pca-point.denominator { fill: var(--green); }
+.pca-point.numerator { fill: var(--rust); }
+.pca-hit-area { fill: transparent; stroke: none; }
+.pca-legend, .pca-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.3rem; }
+.pca-legend { justify-content: center; margin-bottom: .8rem; }
+.pca-legend span { display: flex; gap: .35rem; align-items: center; }
+.pca-legend i { width: .62em; height: .62em; flex: none; }
+.pca-legend .denominator { background: var(--green); border-radius: 50%; }
+.pca-legend .numerator { background: var(--rust); clip-path: polygon(50% 0, 0 100%, 100% 100%); }
+.pca-controls { padding: .65rem 0; border-block: 1px solid #e0e6e2; }
+.pca-controls label { display: flex; align-items: center; gap: .45rem; }
+.pca-controls select { min-width: 0; max-width: 13rem; background: white; color: var(--ink); padding: .2rem .35rem; }
+.pca-controls input { accent-color: var(--green); }
+.pca-pair-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .4rem 1rem; margin: .55rem 0 0; padding: 0; }
+.pca-pair-details[hidden] { display: none; }
+.pca-pair-details li { display: grid; list-style: none; }
+.pca-pair-details span { font-size: .92em; }
+@media print {
+  .pca-interactive { display: none; }
+  .pca-static[hidden] { display: block !important; }
+}

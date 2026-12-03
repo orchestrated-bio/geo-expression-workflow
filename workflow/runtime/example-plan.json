@@ -1,0 +1,26 @@
+{
+  "accession": "GSE184752",
+  "decision": "fit",
+  "unit_field": "deidentified patient id",
+  "condition_field": "visit/collection",
+  "denominator": "Screening",
+  "numerator": "Cycle 4 Day 1",
+  "filters": {},
+  "same_within_pair": [],
+  "nuisance_fields": [],
+  "source_review": {
+    "counts_sha256": "7c2290aed9e6b82f7ff06e1809ab8bf1b5cdb6951d205ba78c374512e0a1bc81",
+    "notes": [
+      {
+        "text": "The deposited OmicSoft matrix covers all 16 GEO sample records, including screening biopsy GSM5596970. It contains fractional values. This integer-count fit uses the NCBI-generated matrix with 15 sample columns, so GSM5596970 is missing from this run’s count input.",
+        "label": "Deposited OmicSoft matrix",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE184nnn/GSE184752/suppl/GSE184752_Count_omicsoft.csv.gz"
+      },
+      {
+        "text": "The trial paper analyzed eight OmicSoft-processed biopsy pairs and ranked genes for pathway enrichment. The staged GEO annotations identify visits and patients. Dose, clinical response and lesion location remain unresolved in those annotations.",
+        "label": "Trial paper",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34615725/"
+      }
+    ]
+  }
+}

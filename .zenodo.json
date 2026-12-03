@@ -1,0 +1,32 @@
+{
+  "title": "How to trust AI for bioinformatics: Validated agentic workflows for public GEO gene expression analysis",
+  "upload_type": "software",
+  "description": "<p>AI has become incredibly competent at performing bioinformatics tasks. Trusting the work AI has done remains a genuine challenge, particularly in a professional workflow. This release accompanies our white paper <em>How to trust AI for bioinformatics</em> (Orchestrated Biosciences, December 2026) and includes:</p><ul><li><strong>White paper &amp; technical supplement:</strong> <code>whitepaper/How-to-Trust-AI-for-Bioinformatics.pdf</code>, Markdown sources, vector figures, and validation methods.</li><li><strong>Seven-model benchmarks (644 runs):</strong> Per-run TSVs across 10-case GEO study design (280 runs), end-to-end raw-GEO coding (112 runs), and multimodal PC-space visual fault detection (252 runs).</li><li><strong>Downloadable agentic workflow:</strong> Five modular skills (study intake, analysis design, paired fit &amp; QC, reporting, independent review), shared Python/R runtime (pinned DESeq2, edgeR, limma-voom), and 37 offline unit tests.</li><li><strong>Worked clinical examples:</strong> Nine public NCBI GEO cohorts with cached inputs, visual QC sheets, sensitivity tables, and rendered HTML reports.</li></ul><p>Free for personal, educational, and non-commercial research use under the PolyForm Noncommercial License 1.0.0 (code and workflow skills) and CC BY-NC 4.0 (white paper text and figures). Learn more at <a href=\"https://orchestrated.bio/drugadopt\">DrugAdopt</a>.</p>",
+  "creators": [
+    {
+      "name": "Nesta, Alex",
+      "affiliation": "Orchestrated Biosciences",
+      "orcid": "0000-0002-7044-9319"
+    },
+    {
+      "name": "Cruz, Noel",
+      "affiliation": "Orchestrated Biosciences"
+    },
+    {
+      "name": "Narayan, Prakash",
+      "affiliation": "Orchestrated Biosciences"
+    }
+  ],
+  "license": "polyform-noncommercial-1.0.0",
+  "access_right": "open",
+  "keywords": [
+    "bioinformatics",
+    "RNA-seq",
+    "gene expression",
+    "NCBI GEO",
+    "AI agents",
+    "quality control",
+    "reproducibility",
+    "DrugAdopt"
+  ]
+}

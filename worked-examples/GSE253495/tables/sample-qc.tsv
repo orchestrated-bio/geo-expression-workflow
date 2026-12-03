@@ -1,0 +1,7 @@
+sample	group	unit	role	count_total	genes_detected	rrna_pct	mt_rrna_pct	non_rrna_millions	xist_cpm	y_chr_cpm	inferred_sex
+GSM8021683	pre	B	denominator	20625339	20768	0	0.47	20.625	94.35	0	female
+GSM8021684	post	B	numerator	20509141	21538	0	0.49	20.509	165.93	0	female
+GSM8021685	pre	C	denominator	20949587	20674	0	0.36	20.949	120.15	0	female
+GSM8021686	post	C	numerator	20186294	21426	0	0.49	20.186	146.78	0	female
+GSM8021687	pre	D	denominator	20032737	21499	0	0.72	20.033	161.74	0	female
+GSM8021688	post	D	numerator	20453244	21463	0	0.52	20.453	182.37	0	female

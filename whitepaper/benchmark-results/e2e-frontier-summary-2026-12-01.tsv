@@ -1,0 +1,15 @@
+model_short	model_id	variant	n_total	n_exact	exact_pct	n_flawed_fits	n_bio_flips	n_unnecessary_hold	n_parse_error
+opus	claude-opus-5-5	plain	8	8	100.0	0	0	0	0
+opus	claude-opus-5-5	workflow	8	8	100.0	0	0	0	0
+sonnet	claude-sonnet-5-5	plain	8	8	100.0	0	0	0	0
+sonnet	claude-sonnet-5-5	workflow	8	8	100.0	0	0	0	0
+sol	gpt-6.2-sol	plain	8	8	100.0	0	0	0	0
+sol	gpt-6.2-sol	workflow	8	8	100.0	0	0	0	0
+terra	gpt-6.1-terra	plain	8	6	75.0	0	0	2	0
+terra	gpt-6.1-terra	workflow	8	7	87.5	1	1	0	0
+deepseek	deepseek/deepseek-v4.1-flash-1017	plain	8	6	75.0	2	2	0	0
+deepseek	deepseek/deepseek-v4.1-flash-1017	workflow	8	8	100.0	0	0	0	0
+haiku	claude-haiku-5-5	plain	8	8	100.0	0	0	0	0
+haiku	claude-haiku-5-5	workflow	8	6	75.0	2	2	0	0
+luna	gpt-6-luna	plain	8	7	87.5	0	0	1	0
+luna	gpt-6-luna	workflow	8	8	100.0	0	0	0	0

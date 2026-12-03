@@ -1,0 +1,106 @@
+{
+  "accession": "GSE253495",
+  "prepared_on": "2026-11-24",
+  "model": {
+    "provider": "Anthropic",
+    "requested_model": "claude-haiku-5-5",
+    "served_model": "claude-haiku-5-5",
+    "saved_run": "C02-haiku-workflow-R1",
+    "role": "Analysis proposal and report using results from a separate statistical execution.",
+    "saved_proposal_sha256": "7fc4b9cac02887bfce773181940c8d4c0f82d796e9b0f00b5e01286fea56b2e3",
+    "saved_report_reply_sha256": "e502c2a2605bd50704665345602091dfdeaf6178c42880abb3c4ce37ae8029e2"
+  },
+  "comparison": {
+    "baseline": "Before upadacitinib",
+    "follow_up": "After 3 months",
+    "pairs": 3
+  },
+  "inputs": {
+    "expression": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE253495&format=file&file=GSE253495_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+      "sha256_at_staging": "93abc454440cb678bed0b5518ef20c0827c829bef45d64e71334a66908a6572b",
+      "packaged_file": "data/counts.tsv.gz"
+    },
+    "sample_inventory": "data/samples.tsv",
+    "public_sources": {
+      "series": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE253495",
+      "metadata": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE253495&targ=gsm&form=text&view=brief",
+      "papers": [
+        "https://pubmed.ncbi.nlm.nih.gov/38528207/"
+      ],
+      "supplements": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE253nnn/GSE253495/suppl/GSE253495_RAW.tar"
+      ],
+      "counts": "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE253495&format=file&file=GSE253495_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+      "gene_annotation": "https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz",
+      "reviewed_annotations": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE253495&targ=gsm&form=text&view=brief"
+      ]
+    },
+    "source_review_at_run": [],
+    "read_level_quality_at_run": []
+  },
+  "results": {
+    "method": "DESeq2",
+    "method_version": "1.52.0",
+    "modeled": 19044,
+    "adjusted_p_values": 19044,
+    "fdr_hits": 7
+  },
+  "method_checks": [
+    {
+      "method": "DESeq2",
+      "version": "1.52.0",
+      "modeled": 19044,
+      "adjusted": 19044,
+      "hits": 7,
+      "common_hits": 7
+    },
+    {
+      "method": "edgeR",
+      "version": "4.10.1",
+      "modeled": 19044,
+      "adjusted": 19044,
+      "hits": 0,
+      "common_hits": 0
+    },
+    {
+      "method": "limma-voom",
+      "version": "3.68.4",
+      "modeled": 19044,
+      "adjusted": 19044,
+      "hits": 0,
+      "common_hits": 0
+    }
+  ],
+  "pair_omissions": {
+    "status": "skipped",
+    "reason": "Omitting a pair would take the fit below the workflow\u2019s pair minimum."
+  },
+  "files_sha256": {
+    "data/counts.tsv.gz": "93abc454440cb678bed0b5518ef20c0827c829bef45d64e71334a66908a6572b",
+    "data/samples.soft": "05b2988f876ce89faec4616ca3abba2070f983e4b1bd908e9c5101e39111b123",
+    "data/samples.tsv": "a48ae5220291f71f5c7987afdab8d51a68db84b64bd30e93a2246d56a731dc95",
+    "data/series.soft": "ba5feb56c7a28f51362163c52ba57e2b7ee42c0a7817eaf499ad84bcba613934",
+    "tables/checks.tsv": "d0a6735dbe01357f0125fbda562ba8ba55838f60a6b5aaaa3efdad94db7c59eb",
+    "tables/method-results.tsv.gz": "15c210e7705fd8d0ac6f47dc2406070fe0bd899ac3173d61d4716223f11eb6ee",
+    "tables/pair-qc.tsv": "b50b077f3ff814f292909cdaa5e5e6c58c1790976c3307f3ea534515ebdf7cbc",
+    "tables/pca.tsv": "c1292adb7e12ba4f98fa91166883a00d93b8dcb5249a6cc2b106de976503b2c4",
+    "tables/results.tsv.gz": "09681153ec7f23489835fc4a8ba514da30f108ff84d514d1844a6262a98f949d",
+    "tables/sample-qc.tsv": "234bfecba72a3cc3801dd604769998a3282f98ab38797eaea9ca50c27f36859f",
+    "figures/pca.png": "a9711ac435b431cafac5dd0b7c07a2dc82fd859be2aeb3d1cf71228593628340",
+    "figures/qc-sheet.png": "9f27cf0c18ced2370dd1c2c8d7dc2c908c29f0421d003abd55736b4d62b53acf",
+    "figures/volcano.png": "5bdbc4f5a4e345454f45b76e22ca7d55065969b98b6862c9f74b1ddb3e61e4b7"
+  },
+  "workflow_version": "2026-12-01",
+  "refreshed_on": "2026-12-01",
+  "r_version": "4.6.2",
+  "qc_flags": {
+    "high_rrna_libraries": 0,
+    "max_rrna_pct": 0,
+    "shallow_libraries": 0,
+    "sex_discordant_pairs": 0,
+    "reversed_pairs": 0,
+    "flagged_units": []
+  }
+}

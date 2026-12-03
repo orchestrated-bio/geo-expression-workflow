@@ -1,0 +1,126 @@
+{
+  "accession": "GSE202295",
+  "prepared_on": "2026-11-24",
+  "model": {
+    "provider": "Anthropic",
+    "requested_model": "claude-sonnet-5-5",
+    "served_model": "claude-sonnet-5-5",
+    "saved_run": "exercise-method-counts",
+    "role": "Agent-led approved workflow execution.",
+    "saved_report_sha256": "cdab34d246aaa40725353cf54fe2595d4356c7d3469058485dde6ca293ea14d6",
+    "saved_audit_sha256": "f2614f997ccd7c5f76b52d93680ccf8cda32a8488caad38e723217aa663ae6c3"
+  },
+  "comparison": {
+    "baseline": "Baseline",
+    "follow_up": "Post-exercise",
+    "pairs": 20
+  },
+  "inputs": {
+    "expression": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE202nnn/GSE202295/suppl/GSE202295_gene_counts.txt.gz",
+      "sha256_at_staging": "6895f34e59f0daf211f4b77dae29c9b1ce5cdeb12e117cd9188352c742f0d63a",
+      "packaged_file": "data/author-counts.tsv.gz",
+      "import": {
+        "units": "raw_counts",
+        "gene_id_column": "Geneid",
+        "gene_symbol_column": "gene_name",
+        "implicit_row_names": true,
+        "sample_columns": [
+          4,
+          114
+        ],
+        "sample_key": [
+          "library"
+        ]
+      }
+    },
+    "sample_inventory": "data/samples.tsv",
+    "public_sources": {
+      "series": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202295",
+      "metadata": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202295&targ=gsm&form=text&view=brief",
+      "papers": [
+        "https://pubmed.ncbi.nlm.nih.gov/36070371/",
+        "https://pubmed.ncbi.nlm.nih.gov/38151020/"
+      ],
+      "supplements": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE202nnn/GSE202295/suppl/GSE202295_gene_counts.txt.gz"
+      ],
+      "counts": "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE202295&format=file&file=GSE202295_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+      "gene_annotation": "https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz",
+      "reviewed_annotations": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202295&targ=gsm&form=text&view=brief"
+      ]
+    },
+    "source_review_at_run": [],
+    "read_level_quality_at_run": []
+  },
+  "results": {
+    "method": "edgeR",
+    "method_version": "4.10.1",
+    "modeled": 26872,
+    "adjusted_p_values": 26872,
+    "fdr_hits": 245
+  },
+  "method_checks": [
+    {
+      "method": "DESeq2",
+      "version": "1.52.0",
+      "adjusted": 19578,
+      "hits": 251,
+      "common_hits": 233
+    },
+    {
+      "method": "edgeR",
+      "version": "4.10.1",
+      "adjusted": 26872,
+      "hits": 245,
+      "common_hits": 245
+    },
+    {
+      "method": "limma-voom",
+      "version": "3.68.4",
+      "adjusted": 26872,
+      "hits": 207,
+      "common_hits": 207
+    }
+  ],
+  "pair_omissions": {
+    "status": "complete",
+    "refits": 20,
+    "requested": 20,
+    "primary_hits": 245,
+    "stable_direction": 245,
+    "stable_fdr": 174,
+    "primary_hits_per_refit": [
+      203,
+      227
+    ]
+  },
+  "files_sha256": {
+    "data/author-counts.tsv.gz": "6895f34e59f0daf211f4b77dae29c9b1ce5cdeb12e117cd9188352c742f0d63a",
+    "data/count-column-map.tsv": "9a92ed2a280cb3d2b7685d8c80d068e3ce35bd1eeb573b7954b86a625e377838",
+    "data/samples.tsv": "fc9d4050a8d0e6f3df57e0e117200772d8ed335832ed53cfc8822f12ad563958",
+    "tables/checks.tsv": "3e6a20a4503363b1af5cc4c6ab36bbea15ea1291d4e9e8a49edcaf64cdffe26f",
+    "tables/method-results.tsv.gz": "ff192f7e4d7e7f09565dcb171fdd84c82055bdb36031a85992646881bfd943b8",
+    "tables/pair-qc.tsv": "1813c24cd8a5749401a26e34a067dda13b6903343695f27f7d1c3d81a02c0c22",
+    "tables/pair-sensitivity.tsv.gz": "1cb12f6f0be37ce2b5cc862f221e60c0d8b3c43176b5cf7d58bcf16a2745672d",
+    "tables/pca.tsv": "517a26e8f3ed0406df181616416c0802f9edbdf3cbfcb02e81d6d4ab858058d0",
+    "tables/refit-status.tsv": "53a7bdb77a96a4e3735672e24cc7a66bc326f6f871ef1b97d1f5d44667d2c920",
+    "tables/results.tsv.gz": "3f0dbf9da031761c3917117c15a9e44957ed71d6bb6ac03f382feef507b44847",
+    "tables/sample-qc.tsv": "5b1d1ea4cef807d281a49962dbca0eb4584aac79ade33f1cd83e9fbb47866467",
+    "figures/pca.png": "aec3c40d0813f9f47d76c994b93a51735d8ed3c8acf7d3513114b4e4b9b9b255",
+    "figures/qc-sheet.png": "08586901474f2d5d2079709266b91aff11a050d1db2b11a25a1ee1f0e9f7743a",
+    "figures/volcano.png": "14b995c2827ef58ce09b128716355e26178db18b00eea44e24e2cecc40922850"
+  },
+  "workflow_version": "2026-12-01",
+  "refreshed_on": "2026-12-01",
+  "r_version": "4.6.2",
+  "qc_flags": {
+    "high_rrna_libraries": 0,
+    "max_rrna_pct": 0,
+    "shallow_libraries": 0,
+    "sex_discordant_pairs": 0,
+    "reversed_pairs": 0,
+    "flagged_units": []
+  }
+}

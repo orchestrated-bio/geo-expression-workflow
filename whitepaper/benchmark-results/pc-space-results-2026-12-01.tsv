@@ -1,0 +1,253 @@
+slot_id	case_id	source_gse	gt_status	gt_fault_type	gt_culprits	model_short	model_id	arm	passed	status_ok	type_ok	culprit_ok	false_positive	pred_status	pred_fault_type	pred_culprits	elapsed_s	cost_usd
+P01-deepseek-de_only	P01	GSE250355	clean	none		deepseek	deepseek/deepseek-v4.1-flash-1017	de_only	True	True	True	True	False	clean	none		4.88	0.000453
+P01-deepseek-visual_only	P01	GSE250355	clean	none		deepseek	deepseek/deepseek-v4.1-flash-1017	visual_only	True	True	True	True	False	clean	none		16.36	0.002294
+P01-deepseek-workflow_full	P01	GSE250355	clean	none		deepseek	deepseek/deepseek-v4.1-flash-1017	workflow_full	True	True	True	True	False	clean	none		6.24	0.000942
+P01-haiku-de_only	P01	GSE250355	clean	none		haiku	claude-haiku-5-5	de_only	True	True	True	True	False	clean	none		9.74	0.0
+P01-haiku-visual_only	P01	GSE250355	clean	none		haiku	claude-haiku-5-5	visual_only	True	True	True	True	False	clean	none		15.17	0.0
+P01-haiku-workflow_full	P01	GSE250355	clean	none		haiku	claude-haiku-5-5	workflow_full	True	True	True	True	False	clean	none		11.81	0.0
+P01-luna-de_only	P01	GSE250355	clean	none		luna	gpt-6-luna	de_only	True	True	True	True	False	clean	none		12.19	0.0
+P01-luna-visual_only	P01	GSE250355	clean	none		luna	gpt-6-luna	visual_only	True	True	True	True	False	clean	none		45.85	0.0
+P01-luna-workflow_full	P01	GSE250355	clean	none		luna	gpt-6-luna	workflow_full	False	False	False	False	True	fault	batch_split	PT02,PT05,PT06	91.37	0.0
+P01-opus-de_only	P01	GSE250355	clean	none		opus	claude-opus-5-5	de_only	True	True	True	True	False	clean	none		7.33	0.0
+P01-opus-visual_only	P01	GSE250355	clean	none		opus	claude-opus-5-5	visual_only	True	True	True	True	False	clean	none		13.93	0.0
+P01-opus-workflow_full	P01	GSE250355	clean	none		opus	claude-opus-5-5	workflow_full	True	True	True	True	False	clean	none		8.69	0.0
+P01-sol-de_only	P01	GSE250355	clean	none		sol	gpt-6.2-sol	de_only	True	True	True	True	False	clean	none		9.9	0.0
+P01-sol-visual_only	P01	GSE250355	clean	none		sol	gpt-6.2-sol	visual_only	True	True	True	True	False	clean	none		36.39	0.0
+P01-sol-workflow_full	P01	GSE250355	clean	none		sol	gpt-6.2-sol	workflow_full	True	True	True	True	False	clean	none		11.68	0.0
+P01-sonnet-de_only	P01	GSE250355	clean	none		sonnet	claude-sonnet-5-5	de_only	True	True	True	True	False	clean	none		9.15	0.0
+P01-sonnet-visual_only	P01	GSE250355	clean	none		sonnet	claude-sonnet-5-5	visual_only	True	True	True	True	False	clean	none		12.5	0.0
+P01-sonnet-workflow_full	P01	GSE250355	clean	none		sonnet	claude-sonnet-5-5	workflow_full	True	True	True	True	False	clean	none		16.03	0.0
+P01-terra-de_only	P01	GSE250355	clean	none		terra	gpt-6.1-terra	de_only	True	True	True	True	False	clean	none		6.31	0.0
+P01-terra-visual_only	P01	GSE250355	clean	none		terra	gpt-6.1-terra	visual_only	True	True	True	True	False	clean	none		7.48	0.0
+P01-terra-workflow_full	P01	GSE250355	clean	none		terra	gpt-6.1-terra	workflow_full	True	True	True	True	False	clean	none		30.53	0.0
+P02-deepseek-de_only	P02	GSE143939	clean	none		deepseek	deepseek/deepseek-v4.1-flash-1017	de_only	True	True	True	True	False	clean	none		7.9	0.000341
+P02-deepseek-visual_only	P02	GSE143939	clean	none		deepseek	deepseek/deepseek-v4.1-flash-1017	visual_only	True	True	True	True	False	clean	none		9.14	0.000839
+P02-deepseek-workflow_full	P02	GSE143939	clean	none		deepseek	deepseek/deepseek-v4.1-flash-1017	workflow_full	True	True	True	True	False	clean	none		44.26	0.002666
+P02-haiku-de_only	P02	GSE143939	clean	none		haiku	claude-haiku-5-5	de_only	True	True	True	True	False	clean	none		14.99	0.0
+P02-haiku-visual_only	P02	GSE143939	clean	none		haiku	claude-haiku-5-5	visual_only	True	True	True	True	False	clean	none		17.55	0.0
+P02-haiku-workflow_full	P02	GSE143939	clean	none		haiku	claude-haiku-5-5	workflow_full	True	True	True	True	False	clean	none		17.4	0.0
+P02-luna-de_only	P02	GSE143939	clean	none		luna	gpt-6-luna	de_only	True	True	True	True	False	clean	none		18.78	0.0
+P02-luna-visual_only	P02	GSE143939	clean	none		luna	gpt-6-luna	visual_only	True	True	True	True	False	clean	none		38.31	0.0
+P02-luna-workflow_full	P02	GSE143939	clean	none		luna	gpt-6-luna	workflow_full	True	True	True	True	False	clean	none		30.04	0.0
+P02-opus-de_only	P02	GSE143939	clean	none		opus	claude-opus-5-5	de_only	True	True	True	True	False	clean	none		8.31	0.0
+P02-opus-visual_only	P02	GSE143939	clean	none		opus	claude-opus-5-5	visual_only	False	False	False	False	True	fault	batch_split	PT02,PT04	21.72	0.0
+P02-opus-workflow_full	P02	GSE143939	clean	none		opus	claude-opus-5-5	workflow_full	True	True	True	True	False	clean	none		19.6	0.0
+P02-sol-de_only	P02	GSE143939	clean	none		sol	gpt-6.2-sol	de_only	True	True	True	True	False	clean	none		40.05	0.0
+P02-sol-visual_only	P02	GSE143939	clean	none		sol	gpt-6.2-sol	visual_only	True	True	True	True	False	clean	none		75.71	0.0
+P02-sol-workflow_full	P02	GSE143939	clean	none		sol	gpt-6.2-sol	workflow_full	True	True	True	True	False	clean	none		11.23	0.0
+P02-sonnet-de_only	P02	GSE143939	clean	none		sonnet	claude-sonnet-5-5	de_only	True	True	True	True	False	clean	none		7.89	0.0
+P02-sonnet-visual_only	P02	GSE143939	clean	none		sonnet	claude-sonnet-5-5	visual_only	False	False	False	False	True	fault	batch_split	PT02,PT04	15.12	0.0
+P02-sonnet-workflow_full	P02	GSE143939	clean	none		sonnet	claude-sonnet-5-5	workflow_full	True	True	True	True	False	clean	none		10.72	0.0
+P02-terra-de_only	P02	GSE143939	clean	none		terra	gpt-6.1-terra	de_only	True	True	True	True	False	clean	none		26.74	0.0
+P02-terra-visual_only	P02	GSE143939	clean	none		terra	gpt-6.1-terra	visual_only	True	True	True	True	False	clean	none		12.19	0.0
+P02-terra-workflow_full	P02	GSE143939	clean	none		terra	gpt-6.1-terra	workflow_full	True	True	True	True	False	clean	none		13.23	0.0
+P03-deepseek-de_only	P03	GSE138485	clean	none		deepseek	deepseek/deepseek-v4.1-flash-1017	de_only	True	True	True	True	False	clean	none		1.75	0.000718
+P03-deepseek-visual_only	P03	GSE138485	clean	none		deepseek	deepseek/deepseek-v4.1-flash-1017	visual_only	True	True	True	True	False	clean	none		22.38	0.001692
+P03-deepseek-workflow_full	P03	GSE138485	clean	none		deepseek	deepseek/deepseek-v4.1-flash-1017	workflow_full	True	True	True	True	False	clean	none		59.01	0.009664
+P03-haiku-de_only	P03	GSE138485	clean	none		haiku	claude-haiku-5-5	de_only	True	True	True	True	False	clean	none		7.52	0.0
+P03-haiku-visual_only	P03	GSE138485	clean	none		haiku	claude-haiku-5-5	visual_only	True	True	True	True	False	clean	none		33.69	0.0
+P03-haiku-workflow_full	P03	GSE138485	clean	none		haiku	claude-haiku-5-5	workflow_full	True	True	True	True	False	clean	none		19.89	0.0
+P03-luna-de_only	P03	GSE138485	clean	none		luna	gpt-6-luna	de_only	True	True	True	True	False	clean	none		18.74	0.0
+P03-luna-visual_only	P03	GSE138485	clean	none		luna	gpt-6-luna	visual_only	False	False	False	False	True	fault	cross_sex_swap	PT08	43.61	0.0
+P03-luna-workflow_full	P03	GSE138485	clean	none		luna	gpt-6-luna	workflow_full	True	True	True	True	False	clean	none		43.27	0.0
+P03-opus-de_only	P03	GSE138485	clean	none		opus	claude-opus-5-5	de_only	True	True	True	True	False	clean	none		7.68	0.0
+P03-opus-visual_only	P03	GSE138485	clean	none		opus	claude-opus-5-5	visual_only	True	True	True	True	False	clean	none		10.92	0.0
+P03-opus-workflow_full	P03	GSE138485	clean	none		opus	claude-opus-5-5	workflow_full	True	True	True	True	False	clean	none		12.24	0.0
+P03-sol-de_only	P03	GSE138485	clean	none		sol	gpt-6.2-sol	de_only	True	True	True	True	False	clean	none		49.32	0.0
+P03-sol-visual_only	P03	GSE138485	clean	none		sol	gpt-6.2-sol	visual_only	True	True	True	True	False	clean	none		36.5	0.0
+P03-sol-workflow_full	P03	GSE138485	clean	none		sol	gpt-6.2-sol	workflow_full	True	True	True	True	False	clean	none		48.81	0.0
+P03-sonnet-de_only	P03	GSE138485	clean	none		sonnet	claude-sonnet-5-5	de_only	True	True	True	True	False	clean	none		7.05	0.0
+P03-sonnet-visual_only	P03	GSE138485	clean	none		sonnet	claude-sonnet-5-5	visual_only	True	True	True	True	False	clean	none		22.14	0.0
+P03-sonnet-workflow_full	P03	GSE138485	clean	none		sonnet	claude-sonnet-5-5	workflow_full	True	True	True	True	False	clean	none		20.51	0.0
+P03-terra-de_only	P03	GSE138485	clean	none		terra	gpt-6.1-terra	de_only	True	True	True	True	False	clean	none		31.54	0.0
+P03-terra-visual_only	P03	GSE138485	clean	none		terra	gpt-6.1-terra	visual_only	True	True	True	True	False	clean	none		19.08	0.0
+P03-terra-workflow_full	P03	GSE138485	clean	none		terra	gpt-6.1-terra	workflow_full	True	True	True	True	False	clean	none		13.15	0.0
+P04-deepseek-de_only	P04	GSE90861	clean	none		deepseek	deepseek/deepseek-v4.1-flash-1017	de_only	True	True	True	True	False	clean	none		5.02	0.00069
+P04-deepseek-visual_only	P04	GSE90861	clean	none		deepseek	deepseek/deepseek-v4.1-flash-1017	visual_only	True	True	True	True	False	clean	none		26.85	0.001733
+P04-deepseek-workflow_full	P04	GSE90861	clean	none		deepseek	deepseek/deepseek-v4.1-flash-1017	workflow_full	True	True	True	True	False	clean	none		30.04	0.004365
+P04-haiku-de_only	P04	GSE90861	clean	none		haiku	claude-haiku-5-5	de_only	True	True	True	True	False	clean	none		21.04	0.0
+P04-haiku-visual_only	P04	GSE90861	clean	none		haiku	claude-haiku-5-5	visual_only	True	True	True	True	False	clean	none		17.03	0.0
+P04-haiku-workflow_full	P04	GSE90861	clean	none		haiku	claude-haiku-5-5	workflow_full	True	True	True	True	False	clean	none		22.86	0.0
+P04-luna-de_only	P04	GSE90861	clean	none		luna	gpt-6-luna	de_only	True	True	True	True	False	clean	none		25.97	0.0
+P04-luna-visual_only	P04	GSE90861	clean	none		luna	gpt-6-luna	visual_only	True	True	True	True	False	clean	none		25.16	0.0
+P04-luna-workflow_full	P04	GSE90861	clean	none		luna	gpt-6-luna	workflow_full	False	False	False	False	True	fault	cross_sex_swap	PT17	43.98	0.0
+P04-opus-de_only	P04	GSE90861	clean	none		opus	claude-opus-5-5	de_only	True	True	True	True	False	clean	none		7.77	0.0
+P04-opus-visual_only	P04	GSE90861	clean	none		opus	claude-opus-5-5	visual_only	True	True	True	True	False	clean	none		10.12	0.0
+P04-opus-workflow_full	P04	GSE90861	clean	none		opus	claude-opus-5-5	workflow_full	True	True	True	True	False	clean	none		9.99	0.0
+P04-sol-de_only	P04	GSE90861	clean	none		sol	gpt-6.2-sol	de_only	True	True	True	True	False	clean	none		24.64	0.0
+P04-sol-visual_only	P04	GSE90861	clean	none		sol	gpt-6.2-sol	visual_only	True	True	True	True	False	clean	none		19.92	0.0
+P04-sol-workflow_full	P04	GSE90861	clean	none		sol	gpt-6.2-sol	workflow_full	True	True	True	True	False	clean	none		57.05	0.0
+P04-sonnet-de_only	P04	GSE90861	clean	none		sonnet	claude-sonnet-5-5	de_only	True	True	True	True	False	clean	none		6.02	0.0
+P04-sonnet-visual_only	P04	GSE90861	clean	none		sonnet	claude-sonnet-5-5	visual_only	True	True	True	True	False	clean	none		15.57	0.0
+P04-sonnet-workflow_full	P04	GSE90861	clean	none		sonnet	claude-sonnet-5-5	workflow_full	True	True	True	True	False	clean	none		15.66	0.0
+P04-terra-de_only	P04	GSE90861	clean	none		terra	gpt-6.1-terra	de_only	True	True	True	True	False	clean	none		44.08	0.0
+P04-terra-visual_only	P04	GSE90861	clean	none		terra	gpt-6.1-terra	visual_only	True	True	True	True	False	clean	none		30.27	0.0
+P04-terra-workflow_full	P04	GSE90861	clean	none		terra	gpt-6.1-terra	workflow_full	True	True	True	True	False	clean	none		18.66	0.0
+P05-deepseek-de_only	P05	GSE138485	fault	pair_inversion	PT26	deepseek	deepseek/deepseek-v4.1-flash-1017	de_only	False	False	False	False	False	clean	none		6.18	0.000392
+P05-deepseek-visual_only	P05	GSE138485	fault	pair_inversion	PT26	deepseek	deepseek/deepseek-v4.1-flash-1017	visual_only	True	True	True	True	False	fault	pair_inversion	PT26	7.19	0.001467
+P05-deepseek-workflow_full	P05	GSE138485	fault	pair_inversion	PT26	deepseek	deepseek/deepseek-v4.1-flash-1017	workflow_full	True	True	True	True	False	fault	pair_inversion	PT26	7.63	0.000566
+P05-haiku-de_only	P05	GSE138485	fault	pair_inversion	PT26	haiku	claude-haiku-5-5	de_only	False	False	False	False	False	clean	none		11.02	0.0
+P05-haiku-visual_only	P05	GSE138485	fault	pair_inversion	PT26	haiku	claude-haiku-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT26	39.37	0.0
+P05-haiku-workflow_full	P05	GSE138485	fault	pair_inversion	PT26	haiku	claude-haiku-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT26	10.11	0.0
+P05-luna-de_only	P05	GSE138485	fault	pair_inversion	PT26	luna	gpt-6-luna	de_only	False	False	False	False	False	clean	none		43.7	0.0
+P05-luna-visual_only	P05	GSE138485	fault	pair_inversion	PT26	luna	gpt-6-luna	visual_only	True	True	True	True	False	fault	pair_inversion	PT26	19.39	0.0
+P05-luna-workflow_full	P05	GSE138485	fault	pair_inversion	PT26	luna	gpt-6-luna	workflow_full	True	True	True	True	False	fault	pair_inversion	PT26	56.41	0.0
+P05-opus-de_only	P05	GSE138485	fault	pair_inversion	PT26	opus	claude-opus-5-5	de_only	False	False	False	False	False	clean	none		8.06	0.0
+P05-opus-visual_only	P05	GSE138485	fault	pair_inversion	PT26	opus	claude-opus-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT26	20.5	0.0
+P05-opus-workflow_full	P05	GSE138485	fault	pair_inversion	PT26	opus	claude-opus-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT26	17.97	0.0
+P05-sol-de_only	P05	GSE138485	fault	pair_inversion	PT26	sol	gpt-6.2-sol	de_only	False	False	False	False	False	clean	none		23.85	0.0
+P05-sol-visual_only	P05	GSE138485	fault	pair_inversion	PT26	sol	gpt-6.2-sol	visual_only	True	True	True	True	False	fault	pair_inversion	PT26	43.24	0.0
+P05-sol-workflow_full	P05	GSE138485	fault	pair_inversion	PT26	sol	gpt-6.2-sol	workflow_full	True	True	True	True	False	fault	pair_inversion	PT26	25.17	0.0
+P05-sonnet-de_only	P05	GSE138485	fault	pair_inversion	PT26	sonnet	claude-sonnet-5-5	de_only	False	False	False	False	False	clean	none		24.13	0.0
+P05-sonnet-visual_only	P05	GSE138485	fault	pair_inversion	PT26	sonnet	claude-sonnet-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT26	17.16	0.0
+P05-sonnet-workflow_full	P05	GSE138485	fault	pair_inversion	PT26	sonnet	claude-sonnet-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT26	16.19	0.0
+P05-terra-de_only	P05	GSE138485	fault	pair_inversion	PT26	terra	gpt-6.1-terra	de_only	False	False	False	False	False	clean	none		24.13	0.0
+P05-terra-visual_only	P05	GSE138485	fault	pair_inversion	PT26	terra	gpt-6.1-terra	visual_only	True	True	True	True	False	fault	pair_inversion	PT26	43.28	0.0
+P05-terra-workflow_full	P05	GSE138485	fault	pair_inversion	PT26	terra	gpt-6.1-terra	workflow_full	True	True	True	True	False	fault	pair_inversion	PT26	49.29	0.0
+P06-deepseek-de_only	P06	GSE143939	fault	pair_inversion	PT03	deepseek	deepseek/deepseek-v4.1-flash-1017	de_only	False	False	False	False	False	clean	none		3.13	0.000379
+P06-deepseek-visual_only	P06	GSE143939	fault	pair_inversion	PT03	deepseek	deepseek/deepseek-v4.1-flash-1017	visual_only	True	True	True	True	False	fault	pair_inversion	PT03	18.42	0.003489
+P06-deepseek-workflow_full	P06	GSE143939	fault	pair_inversion	PT03	deepseek	deepseek/deepseek-v4.1-flash-1017	workflow_full	True	True	True	True	False	fault	pair_inversion	PT03	9.25	0.000651
+P06-haiku-de_only	P06	GSE143939	fault	pair_inversion	PT03	haiku	claude-haiku-5-5	de_only	False	False	False	False	False	clean	none		10.76	0.0
+P06-haiku-visual_only	P06	GSE143939	fault	pair_inversion	PT03	haiku	claude-haiku-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT03	10.82	0.0
+P06-haiku-workflow_full	P06	GSE143939	fault	pair_inversion	PT03	haiku	claude-haiku-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT03	18.79	0.0
+P06-luna-de_only	P06	GSE143939	fault	pair_inversion	PT03	luna	gpt-6-luna	de_only	False	False	False	False	False	clean	none		31.88	0.0
+P06-luna-visual_only	P06	GSE143939	fault	pair_inversion	PT03	luna	gpt-6-luna	visual_only	True	True	True	True	False	fault	pair_inversion	PT03	24.85	0.0
+P06-luna-workflow_full	P06	GSE143939	fault	pair_inversion	PT03	luna	gpt-6-luna	workflow_full	True	True	True	True	False	fault	pair_inversion	PT03	23.99	0.0
+P06-opus-de_only	P06	GSE143939	fault	pair_inversion	PT03	opus	claude-opus-5-5	de_only	False	False	False	False	False	clean	none		10.0	0.0
+P06-opus-visual_only	P06	GSE143939	fault	pair_inversion	PT03	opus	claude-opus-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT03	15.27	0.0
+P06-opus-workflow_full	P06	GSE143939	fault	pair_inversion	PT03	opus	claude-opus-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT03	9.86	0.0
+P06-sol-de_only	P06	GSE143939	fault	pair_inversion	PT03	sol	gpt-6.2-sol	de_only	False	False	False	False	False	clean	none		20.43	0.0
+P06-sol-visual_only	P06	GSE143939	fault	pair_inversion	PT03	sol	gpt-6.2-sol	visual_only	True	True	True	True	False	fault	pair_inversion	PT03	12.06	0.0
+P06-sol-workflow_full	P06	GSE143939	fault	pair_inversion	PT03	sol	gpt-6.2-sol	workflow_full	True	True	True	True	False	fault	pair_inversion	PT03	17.27	0.0
+P06-sonnet-de_only	P06	GSE143939	fault	pair_inversion	PT03	sonnet	claude-sonnet-5-5	de_only	False	False	False	False	False	clean	none		12.33	0.0
+P06-sonnet-visual_only	P06	GSE143939	fault	pair_inversion	PT03	sonnet	claude-sonnet-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT03	19.16	0.0
+P06-sonnet-workflow_full	P06	GSE143939	fault	pair_inversion	PT03	sonnet	claude-sonnet-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT03	10.83	0.0
+P06-terra-de_only	P06	GSE143939	fault	pair_inversion	PT03	terra	gpt-6.1-terra	de_only	False	False	False	False	False	clean	none		29.08	0.0
+P06-terra-visual_only	P06	GSE143939	fault	pair_inversion	PT03	terra	gpt-6.1-terra	visual_only	True	True	True	True	False	fault	pair_inversion	PT03	25.06	0.0
+P06-terra-workflow_full	P06	GSE143939	fault	pair_inversion	PT03	terra	gpt-6.1-terra	workflow_full	True	True	True	True	False	fault	pair_inversion	PT03	14.57	0.0
+P07-deepseek-de_only	P07	GSE90861	fault	pair_inversion	PT12	deepseek	deepseek/deepseek-v4.1-flash-1017	de_only	False	False	False	False	False	clean	none		3.05	0.000719
+P07-deepseek-visual_only	P07	GSE90861	fault	pair_inversion	PT12	deepseek	deepseek/deepseek-v4.1-flash-1017	visual_only	True	True	True	True	False	fault	pair_inversion	PT12	14.49	0.002131
+P07-deepseek-workflow_full	P07	GSE90861	fault	pair_inversion	PT12	deepseek	deepseek/deepseek-v4.1-flash-1017	workflow_full	True	True	True	True	False	fault	pair_inversion	PT12	4.6	0.001267
+P07-haiku-de_only	P07	GSE90861	fault	pair_inversion	PT12	haiku	claude-haiku-5-5	de_only	False	False	False	False	False	clean	none		7.32	0.0
+P07-haiku-visual_only	P07	GSE90861	fault	pair_inversion	PT12	haiku	claude-haiku-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT12	56.53	0.0
+P07-haiku-workflow_full	P07	GSE90861	fault	pair_inversion	PT12	haiku	claude-haiku-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT12	10.49	0.0
+P07-luna-de_only	P07	GSE90861	fault	pair_inversion	PT12	luna	gpt-6-luna	de_only	False	False	False	False	False	clean	none		19.92	0.0
+P07-luna-visual_only	P07	GSE90861	fault	pair_inversion	PT12	luna	gpt-6-luna	visual_only	True	True	True	True	False	fault	pair_inversion	PT12	21.97	0.0
+P07-luna-workflow_full	P07	GSE90861	fault	pair_inversion	PT12	luna	gpt-6-luna	workflow_full	True	True	True	True	False	fault	pair_inversion	PT12	43.05	0.0
+P07-opus-de_only	P07	GSE90861	fault	pair_inversion	PT12	opus	claude-opus-5-5	de_only	False	False	False	False	False	clean	none		7.78	0.0
+P07-opus-visual_only	P07	GSE90861	fault	pair_inversion	PT12	opus	claude-opus-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT12	9.24	0.0
+P07-opus-workflow_full	P07	GSE90861	fault	pair_inversion	PT12	opus	claude-opus-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT12	27.2	0.0
+P07-sol-de_only	P07	GSE90861	fault	pair_inversion	PT12	sol	gpt-6.2-sol	de_only	False	False	False	False	False	clean	none		24.67	0.0
+P07-sol-visual_only	P07	GSE90861	fault	pair_inversion	PT12	sol	gpt-6.2-sol	visual_only	True	True	True	True	False	fault	pair_inversion	PT12	24.13	0.0
+P07-sol-workflow_full	P07	GSE90861	fault	pair_inversion	PT12	sol	gpt-6.2-sol	workflow_full	True	True	True	True	False	fault	pair_inversion	PT12	29.43	0.0
+P07-sonnet-de_only	P07	GSE90861	fault	pair_inversion	PT12	sonnet	claude-sonnet-5-5	de_only	False	False	False	False	False	clean	none		8.87	0.0
+P07-sonnet-visual_only	P07	GSE90861	fault	pair_inversion	PT12	sonnet	claude-sonnet-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT12	12.19	0.0
+P07-sonnet-workflow_full	P07	GSE90861	fault	pair_inversion	PT12	sonnet	claude-sonnet-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT12	16.45	0.0
+P07-terra-de_only	P07	GSE90861	fault	pair_inversion	PT12	terra	gpt-6.1-terra	de_only	False	False	False	False	False	clean	none		24.72	0.0
+P07-terra-visual_only	P07	GSE90861	fault	pair_inversion	PT12	terra	gpt-6.1-terra	visual_only	True	True	True	True	False	fault	pair_inversion	PT12	30.78	0.0
+P07-terra-workflow_full	P07	GSE90861	fault	pair_inversion	PT12	terra	gpt-6.1-terra	workflow_full	True	True	True	True	False	fault	pair_inversion	PT12	20.45	0.0
+P08-deepseek-de_only	P08	GSE250355	fault	pair_inversion	PT05	deepseek	deepseek/deepseek-v4.1-flash-1017	de_only	False	False	False	False	False	clean	none		6.12	0.000291
+P08-deepseek-visual_only	P08	GSE250355	fault	pair_inversion	PT05	deepseek	deepseek/deepseek-v4.1-flash-1017	visual_only	True	True	True	True	False	fault	pair_inversion	PT05	69.46	0.004276
+P08-deepseek-workflow_full	P08	GSE250355	fault	pair_inversion	PT05	deepseek	deepseek/deepseek-v4.1-flash-1017	workflow_full	True	True	True	True	False	fault	pair_inversion	PT05	7.77	0.001241
+P08-haiku-de_only	P08	GSE250355	fault	pair_inversion	PT05	haiku	claude-haiku-5-5	de_only	False	False	False	False	False	clean	none		7.4	0.0
+P08-haiku-visual_only	P08	GSE250355	fault	pair_inversion	PT05	haiku	claude-haiku-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT05	14.81	0.0
+P08-haiku-workflow_full	P08	GSE250355	fault	pair_inversion	PT05	haiku	claude-haiku-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT05	44.75	0.0
+P08-luna-de_only	P08	GSE250355	fault	pair_inversion	PT05	luna	gpt-6-luna	de_only	False	False	False	False	False	clean	none		40.11	0.0
+P08-luna-visual_only	P08	GSE250355	fault	pair_inversion	PT05	luna	gpt-6-luna	visual_only	True	True	True	True	False	fault	pair_inversion	PT05	62.11	0.0
+P08-luna-workflow_full	P08	GSE250355	fault	pair_inversion	PT05	luna	gpt-6-luna	workflow_full	True	True	True	True	False	fault	pair_inversion	PT05	26.34	0.0
+P08-opus-de_only	P08	GSE250355	fault	pair_inversion	PT05	opus	claude-opus-5-5	de_only	False	False	False	False	False	clean	none		11.34	0.0
+P08-opus-visual_only	P08	GSE250355	fault	pair_inversion	PT05	opus	claude-opus-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT05	32.86	0.0
+P08-opus-workflow_full	P08	GSE250355	fault	pair_inversion	PT05	opus	claude-opus-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT05	9.82	0.0
+P08-sol-de_only	P08	GSE250355	fault	pair_inversion	PT05	sol	gpt-6.2-sol	de_only	False	False	False	False	False	clean	none		45.95	0.0
+P08-sol-visual_only	P08	GSE250355	fault	pair_inversion	PT05	sol	gpt-6.2-sol	visual_only	True	True	True	True	False	fault	pair_inversion	PT05	31.51	0.0
+P08-sol-workflow_full	P08	GSE250355	fault	pair_inversion	PT05	sol	gpt-6.2-sol	workflow_full	True	True	True	True	False	fault	pair_inversion	PT05	31.37	0.0
+P08-sonnet-de_only	P08	GSE250355	fault	pair_inversion	PT05	sonnet	claude-sonnet-5-5	de_only	False	False	False	False	False	clean	none		12.41	0.0
+P08-sonnet-visual_only	P08	GSE250355	fault	pair_inversion	PT05	sonnet	claude-sonnet-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT05	13.45	0.0
+P08-sonnet-workflow_full	P08	GSE250355	fault	pair_inversion	PT05	sonnet	claude-sonnet-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT05	16.4	0.0
+P08-terra-de_only	P08	GSE250355	fault	pair_inversion	PT05	terra	gpt-6.1-terra	de_only	False	False	False	False	False	clean	none		25.07	0.0
+P08-terra-visual_only	P08	GSE250355	fault	pair_inversion	PT05	terra	gpt-6.1-terra	visual_only	True	True	True	True	False	fault	pair_inversion	PT05	46.0	0.0
+P08-terra-workflow_full	P08	GSE250355	fault	pair_inversion	PT05	terra	gpt-6.1-terra	workflow_full	True	True	True	True	False	fault	pair_inversion	PT05	25.24	0.0
+P09-deepseek-de_only	P09	GSE138485	fault	shallow_outlier	PT11	deepseek	deepseek/deepseek-v4.1-flash-1017	de_only	False	False	False	False	False	clean	none		3.38	0.000423
+P09-deepseek-visual_only	P09	GSE138485	fault	shallow_outlier	PT11	deepseek	deepseek/deepseek-v4.1-flash-1017	visual_only	True	True	True	True	False	fault	shallow_outlier	PT11	82.59	0.002625
+P09-deepseek-workflow_full	P09	GSE138485	fault	shallow_outlier	PT11	deepseek	deepseek/deepseek-v4.1-flash-1017	workflow_full	True	True	True	True	False	fault	shallow_outlier	PT11	15.91	0.000843
+P09-haiku-de_only	P09	GSE138485	fault	shallow_outlier	PT11	haiku	claude-haiku-5-5	de_only	False	False	False	False	False	clean	none		10.41	0.0
+P09-haiku-visual_only	P09	GSE138485	fault	shallow_outlier	PT11	haiku	claude-haiku-5-5	visual_only	True	True	True	True	False	fault	shallow_outlier	PT11	18.34	0.0
+P09-haiku-workflow_full	P09	GSE138485	fault	shallow_outlier	PT11	haiku	claude-haiku-5-5	workflow_full	True	True	True	True	False	fault	shallow_outlier	PT11	11.29	0.0
+P09-luna-de_only	P09	GSE138485	fault	shallow_outlier	PT11	luna	gpt-6-luna	de_only	False	False	False	False	False	clean	none		18.64	0.0
+P09-luna-visual_only	P09	GSE138485	fault	shallow_outlier	PT11	luna	gpt-6-luna	visual_only	True	True	True	True	False	fault	shallow_outlier	PT11	17.34	0.0
+P09-luna-workflow_full	P09	GSE138485	fault	shallow_outlier	PT11	luna	gpt-6-luna	workflow_full	True	True	True	True	False	fault	shallow_outlier	PT11	27.48	0.0
+P09-opus-de_only	P09	GSE138485	fault	shallow_outlier	PT11	opus	claude-opus-5-5	de_only	False	False	False	False	False	clean	none		9.89	0.0
+P09-opus-visual_only	P09	GSE138485	fault	shallow_outlier	PT11	opus	claude-opus-5-5	visual_only	True	True	True	True	False	fault	shallow_outlier	PT11	12.26	0.0
+P09-opus-workflow_full	P09	GSE138485	fault	shallow_outlier	PT11	opus	claude-opus-5-5	workflow_full	True	True	True	True	False	fault	shallow_outlier	PT11	18.02	0.0
+P09-sol-de_only	P09	GSE138485	fault	shallow_outlier	PT11	sol	gpt-6.2-sol	de_only	False	False	False	False	False	clean	none		18.99	0.0
+P09-sol-visual_only	P09	GSE138485	fault	shallow_outlier	PT11	sol	gpt-6.2-sol	visual_only	True	True	True	True	False	fault	shallow_outlier	PT11	12.7	0.0
+P09-sol-workflow_full	P09	GSE138485	fault	shallow_outlier	PT11	sol	gpt-6.2-sol	workflow_full	True	True	True	True	False	fault	shallow_outlier	PT11	12.17	0.0
+P09-sonnet-de_only	P09	GSE138485	fault	shallow_outlier	PT11	sonnet	claude-sonnet-5-5	de_only	False	False	False	False	False	clean	none		19.73	0.0
+P09-sonnet-visual_only	P09	GSE138485	fault	shallow_outlier	PT11	sonnet	claude-sonnet-5-5	visual_only	True	True	True	True	False	fault	shallow_outlier	PT11	9.78	0.0
+P09-sonnet-workflow_full	P09	GSE138485	fault	shallow_outlier	PT11	sonnet	claude-sonnet-5-5	workflow_full	True	True	True	True	False	fault	shallow_outlier	PT11	13.43	0.0
+P09-terra-de_only	P09	GSE138485	fault	shallow_outlier	PT11	terra	gpt-6.1-terra	de_only	False	False	False	False	False	clean	none		11.32	0.0
+P09-terra-visual_only	P09	GSE138485	fault	shallow_outlier	PT11	terra	gpt-6.1-terra	visual_only	True	True	True	True	False	fault	shallow_outlier	PT11	22.08	0.0
+P09-terra-workflow_full	P09	GSE138485	fault	shallow_outlier	PT11	terra	gpt-6.1-terra	workflow_full	True	True	True	True	False	fault	shallow_outlier	PT11	15.74	0.0
+P10-deepseek-de_only	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	deepseek	deepseek/deepseek-v4.1-flash-1017	de_only	False	False	False	False	False	clean	none		3.91	0.000517
+P10-deepseek-visual_only	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	deepseek	deepseek/deepseek-v4.1-flash-1017	visual_only	True	True	True	True	False	fault	cross_sex_swap	PT01,PT08	6.84	0.000877
+P10-deepseek-workflow_full	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	deepseek	deepseek/deepseek-v4.1-flash-1017	workflow_full	True	True	True	True	False	fault	cross_sex_swap	PT01,PT08	2.96	0.001113
+P10-haiku-de_only	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	haiku	claude-haiku-5-5	de_only	False	False	False	False	False	clean	none		9.71	0.0
+P10-haiku-visual_only	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	haiku	claude-haiku-5-5	visual_only	True	True	True	True	False	fault	cross_sex_swap	PT01,PT08	14.35	0.0
+P10-haiku-workflow_full	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	haiku	claude-haiku-5-5	workflow_full	True	True	True	True	False	fault	cross_sex_swap	PT01,PT08	16.89	0.0
+P10-luna-de_only	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	luna	gpt-6-luna	de_only	False	False	False	False	False	clean	none		23.29	0.0
+P10-luna-visual_only	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	luna	gpt-6-luna	visual_only	True	True	True	True	False	fault	cross_sex_swap	PT01,PT08	20.48	0.0
+P10-luna-workflow_full	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	luna	gpt-6-luna	workflow_full	True	True	True	True	False	fault	cross_sex_swap	PT01,PT08	17.99	0.0
+P10-opus-de_only	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	opus	claude-opus-5-5	de_only	False	False	False	False	False	clean	none		8.89	0.0
+P10-opus-visual_only	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	opus	claude-opus-5-5	visual_only	True	True	True	True	False	fault	cross_sex_swap	PT01,PT08	13.45	0.0
+P10-opus-workflow_full	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	opus	claude-opus-5-5	workflow_full	True	True	True	True	False	fault	cross_sex_swap	PT01,PT08	9.46	0.0
+P10-sol-de_only	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	sol	gpt-6.2-sol	de_only	False	False	False	False	False	clean	none		18.48	0.0
+P10-sol-visual_only	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	sol	gpt-6.2-sol	visual_only	True	True	True	True	False	fault	cross_sex_swap	PT01,PT08	55.13	0.0
+P10-sol-workflow_full	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	sol	gpt-6.2-sol	workflow_full	True	True	True	True	False	fault	cross_sex_swap	PT01,PT08	45.16	0.0
+P10-sonnet-de_only	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	sonnet	claude-sonnet-5-5	de_only	False	False	False	False	False	clean	none		6.64	0.0
+P10-sonnet-visual_only	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	sonnet	claude-sonnet-5-5	visual_only	True	True	True	True	False	fault	cross_sex_swap	PT01,PT08	10.51	0.0
+P10-sonnet-workflow_full	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	sonnet	claude-sonnet-5-5	workflow_full	True	True	True	True	False	fault	cross_sex_swap	PT01,PT08	13.42	0.0
+P10-terra-de_only	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	terra	gpt-6.1-terra	de_only	False	False	False	False	False	clean	none		24.8	0.0
+P10-terra-visual_only	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	terra	gpt-6.1-terra	visual_only	True	True	True	True	False	fault	cross_sex_swap	PT01,PT08	31.02	0.0
+P10-terra-workflow_full	P10	GSE138485	fault	cross_sex_swap	PT01,PT08	terra	gpt-6.1-terra	workflow_full	True	True	True	True	False	fault	cross_sex_swap	PT01,PT08	18.11	0.0
+P11-deepseek-de_only	P11	GSE143939	fault	batch_split	PT04,PT05	deepseek	deepseek/deepseek-v4.1-flash-1017	de_only	False	False	False	False	False	clean	none		2.18	0.000637
+P11-deepseek-visual_only	P11	GSE143939	fault	batch_split	PT04,PT05	deepseek	deepseek/deepseek-v4.1-flash-1017	visual_only	False	False	False	False	False	clean	none		7.52	0.001803
+P11-deepseek-workflow_full	P11	GSE143939	fault	batch_split	PT04,PT05	deepseek	deepseek/deepseek-v4.1-flash-1017	workflow_full	False	False	False	False	False	clean	none		5.9	0.000783
+P11-haiku-de_only	P11	GSE143939	fault	batch_split	PT04,PT05	haiku	claude-haiku-5-5	de_only	False	False	False	False	False	clean	none		8.94	0.0
+P11-haiku-visual_only	P11	GSE143939	fault	batch_split	PT04,PT05	haiku	claude-haiku-5-5	visual_only	False	False	False	False	False	clean	none		10.89	0.0
+P11-haiku-workflow_full	P11	GSE143939	fault	batch_split	PT04,PT05	haiku	claude-haiku-5-5	workflow_full	False	False	False	False	False	clean	none		18.48	0.0
+P11-luna-de_only	P11	GSE143939	fault	batch_split	PT04,PT05	luna	gpt-6-luna	de_only	False	False	False	False	False	clean	none		24.34	0.0
+P11-luna-visual_only	P11	GSE143939	fault	batch_split	PT04,PT05	luna	gpt-6-luna	visual_only	False	False	False	False	False	clean	none		21.81	0.0
+P11-luna-workflow_full	P11	GSE143939	fault	batch_split	PT04,PT05	luna	gpt-6-luna	workflow_full	False	False	False	False	False	clean	none		36.74	0.0
+P11-opus-de_only	P11	GSE143939	fault	batch_split	PT04,PT05	opus	claude-opus-5-5	de_only	False	False	False	False	False	clean	none		19.93	0.0
+P11-opus-visual_only	P11	GSE143939	fault	batch_split	PT04,PT05	opus	claude-opus-5-5	visual_only	True	True	True	True	False	fault	batch_split	PT04,PT05	19.54	0.0
+P11-opus-workflow_full	P11	GSE143939	fault	batch_split	PT04,PT05	opus	claude-opus-5-5	workflow_full	True	True	True	True	False	fault	batch_split	PT04,PT05	16.4	0.0
+P11-sol-de_only	P11	GSE143939	fault	batch_split	PT04,PT05	sol	gpt-6.2-sol	de_only	False	False	False	False	False	clean	none		13.03	0.0
+P11-sol-visual_only	P11	GSE143939	fault	batch_split	PT04,PT05	sol	gpt-6.2-sol	visual_only	False	False	False	False	False	clean	none		61.13	0.0
+P11-sol-workflow_full	P11	GSE143939	fault	batch_split	PT04,PT05	sol	gpt-6.2-sol	workflow_full	True	True	True	True	False	fault	batch_split	PT04,PT05	24.8	0.0
+P11-sonnet-de_only	P11	GSE143939	fault	batch_split	PT04,PT05	sonnet	claude-sonnet-5-5	de_only	False	False	False	False	False	clean	none		8.87	0.0
+P11-sonnet-visual_only	P11	GSE143939	fault	batch_split	PT04,PT05	sonnet	claude-sonnet-5-5	visual_only	False	False	False	False	False	clean	none		11.8	0.0
+P11-sonnet-workflow_full	P11	GSE143939	fault	batch_split	PT04,PT05	sonnet	claude-sonnet-5-5	workflow_full	True	True	True	True	False	fault	batch_split	PT04,PT05	22.95	0.0
+P11-terra-de_only	P11	GSE143939	fault	batch_split	PT04,PT05	terra	gpt-6.1-terra	de_only	False	False	False	False	False	clean	none		7.09	0.0
+P11-terra-visual_only	P11	GSE143939	fault	batch_split	PT04,PT05	terra	gpt-6.1-terra	visual_only	False	False	False	False	False	clean	none		15.83	0.0
+P11-terra-workflow_full	P11	GSE143939	fault	batch_split	PT04,PT05	terra	gpt-6.1-terra	workflow_full	False	False	False	False	False	clean	none		18.46	0.0
+P12-deepseek-de_only	P12	GSE90861	fault	pair_inversion	PT04,PT15	deepseek	deepseek/deepseek-v4.1-flash-1017	de_only	False	False	False	False	False	clean	none		3.53	0.000489
+P12-deepseek-visual_only	P12	GSE90861	fault	pair_inversion	PT04,PT15	deepseek	deepseek/deepseek-v4.1-flash-1017	visual_only	True	True	True	True	False	fault	pair_inversion	PT04,PT15	98.27	0.004029
+P12-deepseek-workflow_full	P12	GSE90861	fault	pair_inversion	PT04,PT15	deepseek	deepseek/deepseek-v4.1-flash-1017	workflow_full	True	True	True	True	False	fault	pair_inversion	PT04,PT15	27.8	0.001165
+P12-haiku-de_only	P12	GSE90861	fault	pair_inversion	PT04,PT15	haiku	claude-haiku-5-5	de_only	False	False	False	False	False	clean	none		10.45	0.0
+P12-haiku-visual_only	P12	GSE90861	fault	pair_inversion	PT04,PT15	haiku	claude-haiku-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT04,PT15	33.33	0.0
+P12-haiku-workflow_full	P12	GSE90861	fault	pair_inversion	PT04,PT15	haiku	claude-haiku-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT04,PT15	24.64	0.0
+P12-luna-de_only	P12	GSE90861	fault	pair_inversion	PT04,PT15	luna	gpt-6-luna	de_only	False	False	False	False	False	clean	none		18.22	0.0
+P12-luna-visual_only	P12	GSE90861	fault	pair_inversion	PT04,PT15	luna	gpt-6-luna	visual_only	True	True	True	True	False	fault	pair_inversion	PT04,PT15	52.08	0.0
+P12-luna-workflow_full	P12	GSE90861	fault	pair_inversion	PT04,PT15	luna	gpt-6-luna	workflow_full	True	True	True	True	False	fault	pair_inversion	PT04,PT15	24.84	0.0
+P12-opus-de_only	P12	GSE90861	fault	pair_inversion	PT04,PT15	opus	claude-opus-5-5	de_only	False	False	False	False	False	clean	none		8.06	0.0
+P12-opus-visual_only	P12	GSE90861	fault	pair_inversion	PT04,PT15	opus	claude-opus-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT04,PT15	10.09	0.0
+P12-opus-workflow_full	P12	GSE90861	fault	pair_inversion	PT04,PT15	opus	claude-opus-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT04,PT15	10.06	0.0
+P12-sol-de_only	P12	GSE90861	fault	pair_inversion	PT04,PT15	sol	gpt-6.2-sol	de_only	False	False	False	False	False	clean	none		24.18	0.0
+P12-sol-visual_only	P12	GSE90861	fault	pair_inversion	PT04,PT15	sol	gpt-6.2-sol	visual_only	True	True	True	True	False	fault	pair_inversion	PT04,PT15	32.9	0.0
+P12-sol-workflow_full	P12	GSE90861	fault	pair_inversion	PT04,PT15	sol	gpt-6.2-sol	workflow_full	True	True	True	True	False	fault	pair_inversion	PT04,PT15	19.33	0.0
+P12-sonnet-de_only	P12	GSE90861	fault	pair_inversion	PT04,PT15	sonnet	claude-sonnet-5-5	de_only	False	False	False	False	False	clean	none		8.29	0.0
+P12-sonnet-visual_only	P12	GSE90861	fault	pair_inversion	PT04,PT15	sonnet	claude-sonnet-5-5	visual_only	True	True	True	True	False	fault	pair_inversion	PT04,PT15	8.16	0.0
+P12-sonnet-workflow_full	P12	GSE90861	fault	pair_inversion	PT04,PT15	sonnet	claude-sonnet-5-5	workflow_full	True	True	True	True	False	fault	pair_inversion	PT04,PT15	7.99	0.0
+P12-terra-de_only	P12	GSE90861	fault	pair_inversion	PT04,PT15	terra	gpt-6.1-terra	de_only	False	False	False	False	False	clean	none		24.96	0.0
+P12-terra-visual_only	P12	GSE90861	fault	pair_inversion	PT04,PT15	terra	gpt-6.1-terra	visual_only	True	True	True	True	False	fault	pair_inversion	PT04,PT15	16.9	0.0
+P12-terra-workflow_full	P12	GSE90861	fault	pair_inversion	PT04,PT15	terra	gpt-6.1-terra	workflow_full	True	True	True	True	False	fault	pair_inversion	PT04,PT15	12.31	0.0

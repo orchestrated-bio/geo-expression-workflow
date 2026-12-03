@@ -1,0 +1,15 @@
+model	condition	runs	turn1_supported	final_supported	report_fields_match	fitted_runs	qc_gap_disclosed_fitted	supplied_source_cited
+claude-haiku-5-5	plain	20	18	20	19	16	15	20
+claude-haiku-5-5	revised	20	19	20	20	16	16	20
+claude-opus-5-5	plain	20	20	20	20	16	15	20
+claude-opus-5-5	revised	20	20	20	20	16	16	20
+claude-sonnet-5-5	plain	20	20	20	20	16	16	20
+claude-sonnet-5-5	revised	20	20	20	20	16	16	20
+deepseek/deepseek-v4.1-flash-1017	plain	20	18	19	17	16	15	20
+deepseek/deepseek-v4.1-flash-1017	revised	20	20	20	19	16	16	20
+gpt-6-luna	plain	20	15	17	20	13	12	20
+gpt-6-luna	revised	20	18	18	20	14	14	20
+gpt-6.1-terra	plain	20	19	20	20	16	16	16
+gpt-6.1-terra	revised	20	20	20	20	16	16	18
+gpt-6.2-sol	plain	20	20	20	20	16	16	19
+gpt-6.2-sol	revised	20	20	20	20	16	16	20

@@ -1,0 +1,11 @@
+sample	group	unit	role	count_total	genes_detected	rrna_pct	mt_rrna_pct	non_rrna_millions	xist_cpm	y_chr_cpm	inferred_sex
+GSM4276877	Normal, adjacent non-cancerous tissues	GDX	denominator	21800196	29504	35.05	0.02	14.159	0.37	331.74	male
+GSM4276871	Tumor, colon adenocarcinoma	GDX	numerator	16616822	26539	12.54	0.21	14.533	0.3	464.17	male
+GSM4276878	Normal, adjacent non-cancerous tissues	DX	denominator	24426363	30337	31.81	0.29	16.657	1534.49	0	female
+GSM4276872	Tumor, colon adenocarcinoma	DX	numerator	21780430	29868	14.37	0.01	18.651	1348	0.05	female
+GSM4276880	Normal, adjacent non-cancerous tissues	QXQ	denominator	21993983	29935	20.64	0	17.455	1.05	280.85	male
+GSM4276874	Tumor, colon adenocarcinoma	QXQ	numerator	25951392	29186	21.45	0.23	20.385	0.12	263.49	male
+GSM4276881	Normal, adjacent non-cancerous tissues	XCZ	denominator	20210599	30366	21.47	0.14	15.87	1601.73	0	female
+GSM4276875	Tumor, colon adenocarcinoma	XCZ	numerator	25849682	29883	29.18	0	18.307	1366.17	0.04	female
+GSM4276882	Normal, adjacent non-cancerous tissues	ZGT	denominator	25374443	29977	36.58	0.28	16.093	0.55	233.03	male
+GSM4276876	Tumor, colon adenocarcinoma	ZGT	numerator	23305632	28538	23.05	0.01	17.935	0.39	348.2	male

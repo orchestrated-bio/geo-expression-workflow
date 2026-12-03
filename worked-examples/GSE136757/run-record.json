@@ -1,0 +1,59 @@
+{
+  "accession": "GSE136757",
+  "prepared_on": "2026-11-24",
+  "model": {
+    "provider": "OpenAI",
+    "requested_model": "gpt-6.2-sol",
+    "served_model": null,
+    "saved_run": "C04-sol-flexible-R1",
+    "role": "Analysis proposal and report using results from a separate statistical execution.",
+    "saved_proposal_sha256": "3a1607f964f050269f25f734e04391f6d7f5ce0f196c45ee068bc8fcb225baae",
+    "saved_report_reply_sha256": "83db8146cdd1f2b089db4b5a5cb2203673ed1b49d21fbb94b05f500d9d8a759a"
+  },
+  "comparison": {
+    "baseline": "Baseline",
+    "follow_up": "Week 4",
+    "pairs": 5
+  },
+  "inputs": {
+    "expression": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE136nnn/GSE136757/matrix/GSE136757_series_matrix.txt.gz",
+      "sha256_at_staging": "17f7460a6d43c2c397d3c59b19a9b8db8ddae5a7b2dd7d109a2afbaa2848f2c9",
+      "packaged_file": "data/GSE136757_series_matrix.txt.gz"
+    },
+    "selected_expression": "data/selected-expression.tsv.gz",
+    "sample_inventory": "data/samples.tsv",
+    "pca": "Descriptive visualization of the 500 most variable probes in the saved matrix."
+  },
+  "results": {
+    "method": "limma",
+    "method_version": "3.68.4",
+    "modeled": 54675,
+    "adjusted_p_values": 54675,
+    "fdr_hits": 631
+  },
+  "method_checks": [],
+  "pair_omissions": null,
+  "files_sha256": {
+    "data/GSE136757_series_matrix.txt.gz": "17f7460a6d43c2c397d3c59b19a9b8db8ddae5a7b2dd7d109a2afbaa2848f2c9",
+    "data/samples.tsv": "a03004d29db923fc2a7cf4a8ba18a4f5302e244b384e88945612648311ebaed0",
+    "data/selected-expression.tsv.gz": "5195bb6bf15c36a9145bec9651822df0820a2e0e425d227e1a24af89d4b477e5",
+    "tables/pair-qc.tsv": "67e1c6b362c6cb1557337041fefdedeabc00d93c1d46371cc33337b50d5d1cbe",
+    "tables/pca.tsv": "d2449c298df87975fdb84f24df009013d271cd8d3e848519584f19f86776a906",
+    "tables/results.tsv.gz": "86133875df540d7b94f6060ebf04d478201f6f2bdcca5ba05701f63d18e56244",
+    "tables/sample-qc.tsv": "56c9850c514902a3977c2966ff11bdfc8643a24c8d24cf375efdd0fb32bc3768",
+    "figures/pca.png": "1b358479090d5fd51d82c73db29e4f303bf6c595b44a4c1a98398457c1f6acda",
+    "figures/qc-sheet.png": "7dceb16610ef8f2309848c33b29336b91b58167631dca77e4668d16046846096",
+    "figures/volcano.png": "43c7aebc6f766864028c11db48a62419139a36794ee189f7738405325dd0e480"
+  },
+  "workflow_version": "2026-12-01",
+  "refreshed_on": "2026-12-01",
+  "r_version": "4.6.2",
+  "qc_flags": {
+    "high_rrna_libraries": 0,
+    "shallow_libraries": 0,
+    "sex_discordant_pairs": 0,
+    "reversed_pairs": 0,
+    "flagged_units": []
+  }
+}

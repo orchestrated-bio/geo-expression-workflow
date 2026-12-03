@@ -1,0 +1,114 @@
+{
+  "accession": "GSE231692",
+  "prepared_on": "2026-11-24",
+  "model": {
+    "provider": "OpenAI",
+    "requested_model": "gpt-6.1-terra",
+    "served_model": null,
+    "saved_run": "C06-terra-workflow-R2",
+    "role": "Analysis proposal and report using results from a separate statistical execution.",
+    "saved_proposal_sha256": "caa0b4267f176e9f0f5cdc429abf48eabed86091b5f98566ece483c3dbbdfd2e",
+    "saved_report_reply_sha256": "93261866825fcee0904718a199274a80ee64c2aa38b326307dc97fe0f0917ddb"
+  },
+  "comparison": {
+    "baseline": "Day 1 baseline",
+    "follow_up": "Week 48",
+    "pairs": 10
+  },
+  "inputs": {
+    "expression": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE231692&format=file&file=GSE231692_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+      "sha256_at_staging": "f9985abc8cc9a6832f6c0fdfb7911fa8ee46b74b493d07c8d6726e2bb9af0647",
+      "packaged_file": "data/counts.tsv.gz"
+    },
+    "sample_inventory": "data/samples.tsv",
+    "public_sources": {
+      "series": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE231692",
+      "metadata": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE231692&targ=gsm&form=text&view=brief",
+      "papers": [
+        "https://pubmed.ncbi.nlm.nih.gov/37867940/"
+      ],
+      "supplements": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE231nnn/GSE231692/suppl/GSE231692_RAW.tar",
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE231nnn/GSE231692/suppl/GSE231692_count.tsv.gz"
+      ],
+      "counts": "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE231692&format=file&file=GSE231692_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+      "gene_annotation": "https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz"
+    },
+    "source_review_at_run": [],
+    "read_level_quality_at_run": []
+  },
+  "results": {
+    "method": "DESeq2",
+    "method_version": "1.52.0",
+    "modeled": 30048,
+    "adjusted_p_values": 30048,
+    "fdr_hits": 4
+  },
+  "method_checks": [
+    {
+      "method": "DESeq2",
+      "version": "1.52.0",
+      "modeled": 30048,
+      "adjusted": 30048,
+      "hits": 4,
+      "common_hits": 4
+    },
+    {
+      "method": "edgeR",
+      "version": "4.10.1",
+      "modeled": 30048,
+      "adjusted": 30048,
+      "hits": 0,
+      "common_hits": 0
+    },
+    {
+      "method": "limma-voom",
+      "version": "3.68.4",
+      "modeled": 30048,
+      "adjusted": 30048,
+      "hits": 0,
+      "common_hits": 0
+    }
+  ],
+  "pair_omissions": {
+    "status": "complete",
+    "refits": 10,
+    "requested": 10,
+    "primary_hits": 4,
+    "stable_direction": 4,
+    "stable_fdr": 1,
+    "primary_hits_per_refit": [
+      1,
+      4
+    ]
+  },
+  "files_sha256": {
+    "data/counts.tsv.gz": "f9985abc8cc9a6832f6c0fdfb7911fa8ee46b74b493d07c8d6726e2bb9af0647",
+    "data/samples.soft": "e0a6ff0cc942fd6c5fdeaba7fe947d480cb3813c0deae44cf86106dc8ae8f498",
+    "data/samples.tsv": "fd985a678ff1735ad73c1e4de3e92a67eeaad362e12f1c7984dd8e25f9bdb4b1",
+    "data/series.soft": "563ec013d692d846d5d3f4fda75bf41e4c6f4ec374fa6d710f390ac3a9f553c1",
+    "tables/checks.tsv": "dbc8481339f43bb5356279e3fa3b83c3f8ae0160aea4b795fe7108948c720d1d",
+    "tables/method-results.tsv.gz": "7068c41d9e075d8a71652727b4b3385ca2664402516f652dd84498ee8cbbdc97",
+    "tables/pair-qc.tsv": "d0b048f1b41c16f6dd9a193b3b432ac7c9138febf1adce688c4778e1d2116a49",
+    "tables/pair-sensitivity.tsv.gz": "2c4e1ea11eb7e287cb60fe1c20a9cd239c59daa229303b0c042056e9d655f99c",
+    "tables/pca.tsv": "e98473a41a0e4cb3eca86eff10251537dcdad8b72b9fa3fbb9008bb6c9796cee",
+    "tables/refit-status.tsv": "dc3e518afb34f09cc86d58e581ea1affa582ee3c04fce2c52590706695048400",
+    "tables/results.tsv.gz": "5a18648777f216634db977ce5fd12aa5440f095e0994593a807eb93fae06ad42",
+    "tables/sample-qc.tsv": "370d27669f6e2922d6ea69165b79f1186c0af67016a5ed285677ad9ca0c21685",
+    "figures/pca.png": "c9668d108065601307d2ca954dd17974a59f0e96d4cb8b15d26452696e5ec265",
+    "figures/qc-sheet.png": "c229dca1a2bfc63211c651b7302560aba5c0200ee81dc512aea2721d1c5a1859",
+    "figures/volcano.png": "ec918d0a27236f19a338dea6ea430ccd371ed52b63ee8049318790eabfe56567"
+  },
+  "workflow_version": "2026-12-01",
+  "refreshed_on": "2026-12-01",
+  "r_version": "4.6.2",
+  "qc_flags": {
+    "high_rrna_libraries": 0,
+    "max_rrna_pct": 4.31,
+    "shallow_libraries": 0,
+    "sex_discordant_pairs": 0,
+    "reversed_pairs": 0,
+    "flagged_units": []
+  }
+}

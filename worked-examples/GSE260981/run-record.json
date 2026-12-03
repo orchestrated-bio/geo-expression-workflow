@@ -1,0 +1,124 @@
+{
+  "accession": "GSE260981",
+  "prepared_on": "2026-11-24",
+  "model": {
+    "provider": "Relace via OpenRouter",
+    "requested_model": "deepseek/deepseek-v4.1-flash-1017",
+    "served_model": "deepseek/deepseek-v4.1-flash-1017",
+    "saved_run": "C03-deepseek-R1",
+    "role": "Analysis proposal and report using results from a separate statistical execution.",
+    "saved_proposal_sha256": "7caac42089180267339e69955cc5ae3b3d01c6890b6d18c5b65d1cde72008b3f",
+    "saved_report_reply_sha256": "a10fff41811fc554e0c4b4d0c2f2b0712a0449594dd89e62c50ec611adb550b7"
+  },
+  "comparison": {
+    "baseline": "Day 0",
+    "follow_up": "Day 1",
+    "pairs": 21
+  },
+  "inputs": {
+    "expression": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE260981&format=file&file=GSE260981_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+      "sha256_at_staging": "dee0136d22189cbd4b638ac9b91cf83bfee9cfb05d0772f379e02a3985c442a4",
+      "packaged_file": "data/counts.tsv.gz"
+    },
+    "sample_inventory": "data/samples.tsv",
+    "public_sources": {
+      "series": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE260981",
+      "metadata": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE260981&targ=gsm&form=text&view=brief",
+      "papers": [
+        "https://pubmed.ncbi.nlm.nih.gov/39080417/",
+        "https://pubmed.ncbi.nlm.nih.gov/39042613/",
+        "https://pubmed.ncbi.nlm.nih.gov/40218962/"
+      ],
+      "supplements": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE260nnn/GSE260981/suppl/GSE260981_normalized_counts.xlsx"
+      ],
+      "counts": "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE260981&format=file&file=GSE260981_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+      "gene_annotation": "https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz",
+      "reviewed_annotations": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE260981&targ=gsm&form=text&view=brief"
+      ]
+    },
+    "source_review_at_run": [],
+    "read_level_quality_at_run": []
+  },
+  "results": {
+    "method": "DESeq2",
+    "method_version": "1.52.0",
+    "modeled": 27434,
+    "adjusted_p_values": 15201,
+    "fdr_hits": 417
+  },
+  "method_checks": [
+    {
+      "method": "DESeq2",
+      "version": "1.52.0",
+      "modeled": 27434,
+      "adjusted": 15201,
+      "hits": 417,
+      "common_hits": 285
+    },
+    {
+      "method": "edgeR",
+      "version": "4.10.1",
+      "modeled": 27434,
+      "adjusted": 27434,
+      "hits": 427,
+      "common_hits": 427
+    },
+    {
+      "method": "limma-voom",
+      "version": "3.68.4",
+      "modeled": 27434,
+      "adjusted": 27434,
+      "hits": 380,
+      "common_hits": 380
+    }
+  ],
+  "pair_omissions": {
+    "status": "complete",
+    "refits": 21,
+    "requested": 21,
+    "primary_hits": 417,
+    "stable_direction": 417,
+    "stable_fdr": 207,
+    "primary_hits_per_refit": [
+      258,
+      384
+    ]
+  },
+  "files_sha256": {
+    "data/counts.tsv.gz": "dee0136d22189cbd4b638ac9b91cf83bfee9cfb05d0772f379e02a3985c442a4",
+    "data/samples.soft": "faf044a501fe459775fd0d91dcc496a4a939637d87fb306d706605867ec75214",
+    "data/samples.tsv": "9347e3821919156667cadb8d121dde2550c2fd3d4e68f7c6914d2843caaa7c4e",
+    "data/series.soft": "da2d04ac388f2bc8e7141abb4a75007b021bd991ac3f968b7c67d74603610130",
+    "tables/checks.tsv": "0d487048fca46436e95550d5e2a1e5dbf3bcc2e2d7269431f2a36c43b880f08c",
+    "tables/method-results.tsv.gz": "afd32aca733f69499923c924ddd9cb93e9cab7acd46fbad2c2fce132e3d344fa",
+    "tables/pair-qc.tsv": "f2e929876e678e1e074c143b2914374f7c83ee67afbcdbadb3fa7d02044b2049",
+    "tables/pair-sensitivity.tsv.gz": "1611831b20703205660b0551c29ee77d211b74af7400be625ef262a1fe72fa34",
+    "tables/pca.tsv": "3097386fd35f9356b7a55a81933b72a8e1990e193b38ea6a41b27337ecdc6e16",
+    "tables/refit-status.tsv": "d35d10d116d54d9eca4750cac2484cade6db9be3eb4f466f7367ec67a19b5a29",
+    "tables/results.tsv.gz": "d9ab63a83e7335a3c0b69dcd30f8955227c78a6b61a713303b9de47060d887da",
+    "tables/sample-qc.tsv": "4de904460359512590eb6c5e4035c3981c0f7eb31d301e6e047521d368673fad",
+    "figures/pca.png": "5e36960f6c2bb20fae40856af029fb0500046795e595f9e2a764632bd955206f",
+    "figures/qc-sheet.png": "78df1fa2f51674c1d11187e1d10aca7218a6c614a91c53802eec9cb7a74bc4be",
+    "figures/volcano.png": "a85baeac99e532a7cf0649a3350328719b224f9025d1d1031f9aaa47a080b179"
+  },
+  "workflow_version": "2026-12-01",
+  "refreshed_on": "2026-12-01",
+  "r_version": "4.6.2",
+  "qc_flags": {
+    "high_rrna_libraries": 8,
+    "max_rrna_pct": 90.64,
+    "shallow_libraries": 1,
+    "sex_discordant_pairs": 0,
+    "reversed_pairs": 0,
+    "flagged_units": [
+      "2",
+      "4",
+      "14",
+      "15",
+      "17"
+    ]
+  }
+}

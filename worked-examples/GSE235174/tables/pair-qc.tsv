@@ -1,0 +1,5 @@
+unit	denominator	numerator	pc1_shift	pc2_shift	pc_distance	pair_corr_all	pair_corr_top500	depth_ratio	min_count_millions	max_rrna_pct	sex_denominator	sex_numerator	sex_concordant	qc_flag
+1	GSM7496342	GSM7496346	22.559	5.905	23.319	-0.2135	-0.1676	1.16	12.58	0	indeterminate	indeterminate	NA	ok
+3	GSM7496344	GSM7496348	-15.264	14.186	20.838	-0.2576	-0.0612	1.27	12.67	0	indeterminate	indeterminate	NA	ok
+4	GSM7496345	GSM7496349	0.702	7.708	7.74	0.1159	0.1902	1.53	13.93	0	indeterminate	indeterminate	NA	ok
+2	GSM7496343	GSM7496347	1.898	-6.557	6.826	-0.1299	-0.3871	1.15	11.53	0	indeterminate	indeterminate	NA	ok

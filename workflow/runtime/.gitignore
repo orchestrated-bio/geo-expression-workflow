@@ -1,0 +1,5 @@
+.r-library/
+.Rprofile
+renv/
+__pycache__/
+geo-run/

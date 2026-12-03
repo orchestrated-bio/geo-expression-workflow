@@ -1,0 +1,462 @@
+---
+title: "GEO gene expression report"
+format:
+  html:
+    embed-resources: true
+    css: style.css
+    toc: true
+execute:
+  echo: false
+---
+
+```{r}
+source("report-data.R")
+number <- function(value) format(value, big.mark = ",", trim = TRUE, scientific = FALSE)
+plain <- function(value) {
+  value <- as.character(htmltools::htmlEscape(value))
+  value <- gsub("[", "&#91;", value, fixed = TRUE)
+  gsub("]", "&#93;", value, fixed = TRUE)
+}
+millions <- function(value) sprintf("%.1f million", value / 1e6)
+gsm_link <- function(id) sprintf("[%s](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=%s)", id, id)
+author <- cohort$count_input
+paired_comparison <- cohort$pair_addition
+addition <- summary$pair_addition
+```
+
+## 1. Study and sample selection {#study-and-sample-selection}
+
+**`r cohort$accession`** · `r plain(cohort$title)`
+
+`r if (nzchar(cohort$question)) plain(cohort$question)`
+
+```{r}
+#| results: asis
+cat(number(cohort$records_in_geo), "GEO sample records,",
+    number(cohort$count_columns), "with columns in the staged NCBI bulk count matrix.\n\n")
+if (length(cohort$count_fixture)) {
+  cat("**Synthetic test matrix.** ", plain(cohort$count_fixture$description), "\n\n", sep = "")
+}
+
+assay <- cohort$assay_review
+if (!is.null(assay)) {
+  cat("**Assay intake.** ", plain(assay$label), ". ", plain(assay$next_step), "\n\n", sep = "")
+}
+
+counts_checked <- cohort$count_sources
+if (!is.null(counts_checked) && counts_checked$ncbi$status != "not_applicable") {
+  state <- switch(counts_checked$ncbi$status,
+                  verified = paste(number(counts_checked$ncbi$columns), "sample columns verified"),
+                  absent = "endpoint returned no count file",
+                  inspection_failed = "retrieval or verification failed")
+  dispositions <- counts_checked$author$status
+  cat("**Count sources checked.** NCBI ", state, ". ",
+      length(dispositions), " author deposits listed, ",
+      sum(dispositions == "prefix_inspected"), " text prefixes inspected. ",
+      "The audit records each source and inspection limit.\n\n", sep = "")
+}
+
+comparison <- cohort$comparison
+contrast_labels <- comparison_labels(comparison)
+if (!is.null(comparison)) {
+  cat("**Comparison.** ", plain(contrast_labels[["numerator"]]), " minus ", plain(contrast_labels[["denominator"]]),
+      ", matched by ", plain(comparison$unit_field), ".\n\n", sep = "")
+  choice <- cohort$method_choice
+  if (!is.null(choice)) {
+    cat("**Primary method.** ", plain(choice$primary), ". ", plain(choice$reason), "\n\n", sep = "")
+  }
+  if (!is.null(comparison$display_labels)) {
+    cat("The plan used `", plain(comparison$numerator), "` and `", plain(comparison$denominator),
+        "` as the exact values of ", plain(comparison$condition_field), ".\n\n", sep = "")
+  }
+  cat("We joined GEO sample IDs to count columns, then matched one library from each condition within each unit. ",
+      "This keeps baseline differences between units separate from the change being estimated. ",
+      "A single library cannot supply a paired change.\n\n", sep = "")
+  if (length(comparison$filters)) {
+    filters <- paste(names(comparison$filters), unlist(comparison$filters), sep = " = ")
+    cat("Population filters: ", paste(plain(filters), collapse = "; "), ".\n\n", sep = "")
+  }
+  if (length(comparison$same_within_pair)) {
+    cat("Required to match within each pair: ",
+        paste(plain(comparison$same_within_pair), collapse = ", "), ".\n\n", sep = "")
+  }
+}
+if (cohort$decision == "fit") {
+  label <- if (summary$status == "hold") "Eligible at count QC" else "Selected"
+  cat("**", label, " ", number(comparison$pairs), " complete pairs** (",
+      number(length(cohort$included)), " samples), meeting the workflow’s ",
+      number(comparison$minimum_pairs), "-pair minimum.\n\n", sep = "")
+}
+if (length(cohort$samples)) {
+  rows <- cohort$samples
+  omitted <- rows[!rows$disposition %in% c("included", "eligible; fit withheld"), ]
+  if (nrow(omitted)) {
+    cat("### Why samples were left out\n\n")
+    if (nrow(omitted) <= 8L && all(nzchar(omitted$unit))) {
+      for (unit in unique(omitted$unit)) {
+        records <- omitted[omitted$unit == unit, ]
+        labels <- ifelse(nzchar(records$label), records$label, "Visit or condition unconfirmed")
+        samples <- gsm_link(records$sample)
+        details <- paste0(plain(labels), " (", samples, "), ", plain(records$disposition))
+        cat("- **", plain(unit), "** · ", paste(details, collapse = ". "), ".\n", sep = "")
+      }
+      cat("\n")
+    } else {
+      for (reason in unique(omitted$disposition)) {
+        cat("- ", number(sum(omitted$disposition == reason)), " · ", plain(reason), "\n", sep = "")
+      }
+      cat("\nThe download lists the sample IDs and the disposition for each record.\n\n")
+    }
+  }
+}
+if (cohort$decision == "hold") {
+  cat("**Fit withheld.** ", plain(cohort$reason), "\n\n", sep = "")
+  if (file.exists("plan.json")) {
+    plan <- jsonlite::read_json("plan.json")
+    if (identical(plan$decision, "hold") && is.character(plan$reason) &&
+        length(plan$reason) == 1L && !is.na(plan$reason)) {
+      reason <- trimws(gsub("[[:space:]]+", " ", plan$reason))
+      if (nzchar(reason) && reason != trimws(cohort$reason)) {
+        cat("**Reason recorded in the review plan.** ", plain(reason), "\n\n", sep = "")
+      }
+    }
+  }
+}
+if (!is.null(author$method)) {
+  cat("### Which count file this run uses\n\n")
+  cat("The [author-deposited count matrix](", author$url, ") matched ", cohort$count_columns,
+      " GEO records. The NCBI-generated matrix covered ", author$ncbi_columns, ". ", sep = "")
+  if (author$fractional_values > 0L) {
+    cat("The deposited file contained ", number(author$fractional_values),
+        " fractional entries. edgeR used those values as supplied. ", sep = "")
+  }
+  cat(if (cohort$decision == "fit") "All libraries in this fit come from the same count file.\n\n" else "\n\n")
+  if (length(author$excluded_rows)) {
+    removed <- paste0(plain(names(author$excluded_rows)), " (", lengths(author$excluded_rows), " rows)")
+    cat("Reviewed gene ID exclusions: ", paste(removed, collapse = ", "),
+        ". The audit download records the source rows and reasons.\n\n", sep = "")
+  }
+  if (length(paired_comparison)) {
+    rec <- cohort$samples[match(paired_comparison$added_samples, cohort$samples$sample), ]
+    pairs <- paste0(plain(rec$label), " (", gsm_link(rec$sample), ")")
+    if (nrow(rec) == 2L) {
+      cat("**Recovered pair ", plain(rec$unit[1L]), ".** ", paste(pairs, collapse = " and "), ". ", sep = "")
+    } else {
+      cat("**Recovered ", length(unique(rec$unit)), " complete pairs.** ", sep = "")
+    }
+    cat("The NCBI matrix lacks ", paste(gsm_link(paired_comparison$missing_from_ncbi), collapse = ", "),
+        ". The revised cohort uses the same contrast and matching rules.\n\n", sep = "")
+  }
+} else if (!is.null(cohort$sources$counts)) {
+  cat("### Which count file this run uses\n\n")
+  cat("This workflow stages the [NCBI-generated raw count matrix](", cohort$sources$counts,
+      "). The authors’ supplemental files are separate inputs. Coverage and quantification can differ by source.\n\n",
+      sep = "")
+}
+if (is.null(author$method) && length(cohort$author_count_candidates)) {
+  cat("GEO lists ", length(cohort$author_count_candidates),
+      " possible author count file(s). Review the units and sample IDs before using them.\n\n", sep = "")
+}
+if (length(cohort$source_review)) {
+  for (i in seq_len(nrow(cohort$source_review))) {
+    note <- cohort$source_review[i, ]
+    cat(plain(note$text), " [", plain(note$label), "](", note$url, ")\n\n", sep = "")
+  }
+}
+if (length(cohort$sequencing_qc) || identical(assay$kind, "bulk_rna_candidate")) {
+  cat("### What we know about sequencing quality\n\n")
+  cat("This workflow checks the available count matrix. Read and library quality need sample-level evidence.\n\n")
+  for (i in seq_len(NROW(cohort$sequencing_qc))) {
+    row <- cohort$sequencing_qc[i, ]
+    cat("- **", plain(row$check), " · ", row$status, ".** ", plain(row$finding), sep = "")
+    if ("source" %in% names(row) && !is.na(row$source)) cat(" [Source](<", row$source, ">)", sep = "")
+    cat("\n")
+  }
+  cat("\nChecks without an entry remain unverified.\n\n")
+}
+```
+
+```{r}
+#| results: asis
+if (!is.null(summary$qc)) {
+  qc <- summary$qc
+  cat("## 2. Count quality and PCA {#count-quality-and-pca}\n\n")
+  if (summary$status == "fit" && qc$zero_libraries == 0L) {
+    representation <- if (!is.null(author$method) && author$fractional_values > 0L) "count estimates" else "integer counts"
+    cat("**The count checks passed.** All selected columns contained finite, nonnegative ", representation,
+        " and every library had counts. ",
+        "Library totals ranged from ", paste(millions(qc$count_total_range), collapse = " to "),
+        " and detected genes ranged from ", paste(number(qc$detected_range), collapse = " to "),
+        ". A detected gene has a positive count in that library.\n\n", sep = "")
+  }
+  cat("![Library size and number of detected genes. Each point is one selected sample.](library-qc.png)\n\n")
+  cat("This view helps flag a small library or low gene detection for review. ",
+      "These checks use the staged matrix. Read-level sequencing quality and independent sample identity were outside this run.\n\n",
+      sep = "")
+  cat("The gene filter kept **", number(qc$retained_genes), " of ", number(qc$input_genes),
+      " genes** with at least ", comparison$min_total_count,
+      if (length(paired_comparison)) " counts across the original cohort. Both fits use those same genes.\n\n" else
+        " counts across the selected samples. The filter keeps the sample pairs intact.\n\n",
+      sep = "")
+  if (length(paired_comparison) && length(paired_comparison$added_samples) == 2L && !is.null(addition$genes)) {
+    qc_rows <- read_result("pair-addition-samples.tsv")
+    added_rows <- qc_rows[qc_rows$added, ]
+    cat("The added biopsies had ", paste(millions(added_rows$count_total), collapse = " and "),
+        " total counts and ", paste(number(added_rows$genes_detected), collapse = " and "),
+        " detected genes. ", sep = "")
+    originals <- qc_rows[!qc_rows$added, ]
+    if (all(added_rows$count_total >= min(originals$count_total) & added_rows$count_total <= max(originals$count_total)) &&
+        all(added_rows$genes_detected >= min(originals$genes_detected) & added_rows$genes_detected <= max(originals$genes_detected))) {
+      cat("Both measurements were within the original cohort’s ranges. ")
+    }
+    cat("Both biopsies stayed in the fit.\n\n")
+  }
+  if (summary$status == "hold") cat("**Fit withheld.** ", plain(summary$reason), "\n\n", sep = "")
+}
+```
+
+```{r}
+#| results: asis
+pca <- summary$pca
+if (!is.null(pca$features)) {
+  cat("### How specimens group before fitting\n\n")
+  cat("::: {.pca-figure}\n\n::: {.pca-static}\n\n")
+  cat("![Principal component plot of selected samples.](pca.png)",
+      '{fig-alt="Samples plotted on the first two principal components, with symbol and color identifying each condition."}',
+      "\n\n:::\n\n", sep = "")
+  cat("```{=html}\n", as.character(pca_inspector(pca, contrast_labels)), "\n```\n\n:::\n\n", sep = "")
+  cat("PCA uses the ", pca$features, " genes with the highest variance in ", pca$transform, ".\n\n", sep = "")
+  if (!is.null(pca$fallback)) cat("Variance stabilization was unavailable. ", plain(pca$fallback), "\n\n", sep = "")
+  cat("**What the PCA shows.** ", pca$nearest_mates, " of ", length(cohort$included),
+      " samples are closest to their own match in the PC1–PC2 plot. The median distance is ",
+      sprintf("%.1f", pca$median_matched), " within pairs and ", sprintf("%.1f", pca$median_other),
+      " across different units.", sep = "")
+  if (isTRUE(pca$axes_overlap)) {
+    cat(" The condition labels span overlapping ranges on both axes.")
+  }
+  cat(" PCA helps us see large sources of variation. The paired fit estimates gene-level changes within each unit.\n\n")
+  cat("**Largest plotted shift.** ", plain(pca$largest$unit), " (", gsm_link(pca$largest$denominator), " and ",
+      gsm_link(pca$largest$numerator), ") had ", paste(millions(pca$largest_counts), collapse = " and "),
+      " counts and ", paste(number(pca$largest_detected), collapse = " and "),
+      " detected genes. The pair met the count and matching checks, so both samples stayed in the fit. ",
+      "The shift is worth reviewing alongside the study records. The plot alone cannot explain it.\n\n", sep = "")
+} else if (summary$status == "fit") {
+  cat("PCA was unavailable because fewer than two genes varied across the selected samples.\n\n")
+}
+```
+
+```{r}
+#| results: asis
+if (summary$status == "fit") {
+  cat("## 3. Paired fit and results {#paired-fit-and-results}\n\n")
+  if (identical(summary$method, "edgeR")) {
+    cat("edgeR used TMM library normalization and a robust quasi-likelihood test. ",
+        "The fit used `~ unit + group` to estimate the within-pair change. ",
+        "[edgeR methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC11754124/)\n\n", sep = "")
+  } else {
+    cat("DESeq2 fitted raw counts with library-size normalization and used `~ unit + group` to estimate the within-pair change. ",
+        "[DESeq2 methods](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html)\n\n", sep = "")
+  }
+  cat(
+      "The design had full rank (", summary$design_rank, ") with ", summary$residual_df,
+      " residual degrees of freedom. A positive log₂ fold change means higher expression in ",
+      plain(contrast_labels[["numerator"]]), " relative to ", plain(contrast_labels[["denominator"]]),
+      " after accounting for the matched unit. Site, batch and cell-composition changes remain unresolved unless the design can account for them.\n\n",
+      sep = "")
+  if (summary$adjusted_p_values == summary$modeled) {
+    cat("All ", number(summary$modeled), " modeled genes received a multiple-testing-adjusted p-value. ", sep = "")
+  } else {
+    cat("Of ", number(summary$modeled), " modeled genes, ", number(summary$p_values), " had a test p-value and ",
+        number(summary$adjusted_p_values), " had a multiple-testing-adjusted p-value. ", sep = "")
+    if (identical(summary$method, "DESeq2")) {
+      cat("DESeq2 applies an independent filter based on mean normalized counts before multiple-testing correction. ")
+    }
+  }
+  cat("**", number(summary$fdr_hits), " genes met the 5% false discovery rate threshold** (",
+      number(summary$effect_directions$higher), " higher and ", number(summary$effect_directions$lower),
+      " lower in ", plain(contrast_labels[["numerator"]]), ").\n\n", sep = "")
+  methods <- summary$method_comparison
+  if (!is.null(methods$status)) {
+    cat("### How much do the results depend on the method?\n\n")
+    panel <- methods$panel
+    if (identical(panel$status, "complete")) {
+      cat("All three fits used the same samples, paired contrast and ", number(summary$modeled),
+          " input genes. The limma fit used TMM library normalization, zero-aware voom precision weights ",
+          "and robust empirical Bayes moderation. [Voom methods](https://doi.org/10.1186/gb-2014-15-2-r29)\n\n",
+          sep = "")
+      cat("| Method | Genes modeled | Genes with adjusted p-values | Genes at 5% FDR | Genes at 5% FDR on shared tests |\n",
+          "| --- | ---: | ---: | ---: | ---: |\n", sep = "")
+      for (index in seq_len(nrow(panel$methods))) {
+        row <- panel$methods[index, ]
+        modeled <- if (is.null(row$modeled)) summary$modeled else row$modeled
+        cat("| ", row$method, " ", row$version, " | ", number(modeled), " | ",
+            number(row$adjusted), " | ", number(row$hits), " | ", number(row$common_hits), " |\n", sep = "")
+      }
+      cat("\nThe shared analysis adjusts the P-values over the same ", number(panel$shared_tests),
+          " genes. ", number(panel$all_same_direction),
+          " genes met each method’s native threshold with the same effect direction. ",
+          "The audit includes the signed effects, P-values and both FDR measures for every gene in ",
+          "`method-results.tsv`. Agreement measures sensitivity within this cohort.\n\n", sep = "")
+    } else if (methods$status == "complete") {
+      if (identical(panel$status, "failed")) {
+        cat("The limma-voom fit failed. ", plain(panel$reason), "\n\n", sep = "")
+      }
+      cat("Both methods used the same samples, paired design and input genes. ",
+          summary$method, " called ", number(methods$primary_hits), " genes at 5% FDR (",
+          number(methods$primary_adjusted), " adjusted tests). ",
+          methods$alternative, " ", methods$alternative_version, " called ", number(methods$alternative_hits),
+          " (", number(methods$alternative_adjusted), " adjusted tests). ",
+          number(methods$both_same_direction), " met the threshold in both methods with the same effect direction.\n\n",
+          sep = "")
+      if (methods$both > methods$both_same_direction) {
+        cat(number(methods$both - methods$both_same_direction),
+            " genes met the threshold in both methods with different effect directions.\n\n", sep = "")
+      }
+      if (methods$primary_adjusted != methods$shared_tests || methods$alternative_adjusted != methods$shared_tests) {
+        cat("Applying the same multiple-testing correction to the ", number(methods$shared_tests),
+            " genes with a p-value in both fits gave ", number(methods$primary_common_hits), " calls in ",
+            summary$method, " and ", number(methods$alternative_common_hits), " in ", methods$alternative, ".\n\n",
+            sep = "")
+      }
+      if (is.numeric(methods$rank_correlation) && is.finite(methods$rank_correlation)) {
+        cat("Across genes, the fold-change rank correlation was ", sprintf("%.3f", methods$rank_correlation),
+            ". ", sep = "")
+      }
+      cat("The download labels genes that met 5% FDR under only one method. ",
+          "Those calls depend on the method. Agreement here is a check within the same study.\n\n", sep = "")
+    } else if (methods$status == "unavailable") {
+      cat(plain(methods$reason), "\n\n")
+    } else {
+      cat("The ", methods$alternative, " cross-check failed. ", plain(methods$reason), "\n\n", sep = "")
+    }
+  }
+  if (!is.null(addition$genes)) {
+    absolute_difference <- addition$median_absolute_log2_fold_change_difference
+    if (is.null(absolute_difference)) absolute_difference <- addition$median_shift
+    cat("### What changed when we added pairs\n\n")
+    cat("Both ", summary$method, " fits used the author counts and tested the same ", number(addition$genes), " genes. ",
+        "**", addition$reference_hits, " genes met 5% FDR with ", addition$reference_pairs, " pairs and ",
+        addition$expanded_hits, " with ", addition$expanded_pairs, " pairs.** The median absolute difference between the two fits was ",
+        sprintf("%.3f", absolute_difference), " log₂ fold-change units across the tested genes.\n\n", sep = "")
+    if (addition$tracked > 0L) {
+      cat("![Normalized within-pair expression changes for the tracked genes](pair-addition.png)\n\n")
+      tracked_label <- if (length(paired_comparison$tracked_genes)) "genes selected in the review plan" else
+        "genes ranked highest by unadjusted p-value in the original-pair fit"
+      cat("Each point is the change from ", plain(contrast_labels[["denominator"]]), " to ", plain(contrast_labels[["numerator"]]),
+          " for one pair on the expanded fit’s ",
+          if (summary$method == "edgeR") "TMM-normalized log₂ CPM" else "log₂ size-factor-normalized count",
+          " scale. The plot follows ",
+          addition$tracked, " ", tracked_label, ". ", sep = "")
+      if (addition$expanded_pairs - addition$reference_pairs == 1L) {
+        cat("The added pair moved in the opposite direction from the original fitted effect for ",
+            addition$opposed, " of ", addition$tracked, " plotted genes. ", sep = "")
+      }
+      cat(addition$weakened, " of those fitted effects moved closer to zero after adding the pair data. ",
+          "The download gives the exact fold changes and p-values for both fits.\n\n", sep = "")
+    }
+  }
+  stability <- summary$sensitivity
+  if (!is.null(stability$status)) {
+    cat("### Sensitivity to individual pairs\n\n")
+    effects <- summary$pair_effects
+    if (!is.null(effects$genes)) {
+      scale <- if (summary$method == "edgeR") "TMM-normalized log₂ CPM" else "log₂ of size-factor-normalized counts plus one"
+      cat("Among the ", effects$genes, " displayed genes, ", effects$opposing_directions,
+          " increased in at least one pair and decreased in another. ",
+          "The audit lists the change for every pair on the ", scale, " scale.\n\n", sep = "")
+    }
+    if (stability$status == "skipped") {
+      cat(plain(stability$reason), "\n\n")
+    } else if (stability$status == "pending") {
+      cat("**Preliminary report.** The primary fit is ready. All ", stability$requested,
+          " pair omissions were pending when this copy was rendered. ",
+          "Check `refit-status.tsv` in the run folder for current progress. ",
+          "The workflow updates this report after the refits finish.\n\n", sep = "")
+    } else {
+      cat(stability$refits, " of ", stability$requested,
+          " refits completed, each omitting one pair and rerunning filtering, normalization and testing.\n\n", sep = "")
+      if (stability$refits > 0L) {
+        cat("Among the ", number(stability$primary_hits), " full-fit hits, ",
+            number(stability$stable_direction), " kept their effect direction in every completed refit. ",
+            number(stability$stable_fdr), " stayed at or below 5% FDR in every completed refit. ",
+            "Each refit retained ", paste(number(stability$primary_hits_per_refit), collapse = " to "),
+            " of the original hits at that threshold. Fewer pairs also change the precision of the estimates. ",
+            "The individual refits are in the audit download.\n\n", sep = "")
+      }
+      if (stability$status == "incomplete") {
+        failed <- read_result("refit-status.tsv")
+        for (i in which(failed$status == "failed")) {
+          cat("- Omitted pair ", plain(failed$omitted_unit[i]), ": ", plain(failed$error[i]), "\n", sep = "")
+        }
+        cat("\nThe audit includes the refit status for every planned omission.\n\n")
+      }
+    }
+  }
+  if (isTRUE(summary$heatmap)) {
+    cat("### How to read the heat map\n\n")
+    cat("![Row-standardized log normalized expression for the highest-ranked genes](heatmap.png)\n\n")
+    cat("The figure shows the ", number(summary$heatmap_genes), " highest-ranked genes from this fit. ",
+        number(summary$heatmap_hits), " met the 5% false discovery rate threshold. ",
+        "Within each gene, color shows where a sample sits relative to that gene’s mean across these samples, in standard deviations. ",
+        "The axis uses gene symbols where available. The download maps the displayed labels to stable matrix IDs. ",
+        "The units are ordered the same way on both sides so you can compare each matched pair. ",
+        "Investigating a response biomarker requires independent data.\n\n", sep = "")
+    if (!is.null(summary$pair_effects$plotted) && summary$pair_effects$plotted > 0L) {
+      cat("### How much did expression change within pairs?\n\n")
+      cat("![Observed expression differences by pair, with means and nominal 95% t intervals.](pair-effects.png)",
+          '{fig-alt="Observed expression differences for each gene, with one dot per pair, the paired mean, and its nominal 95% interval. The dashed line marks zero change."}',
+          "\n\n", sep = "")
+      scale <- if (summary$method == "edgeR") "TMM-normalized log₂ CPM" else "log₂ of size-factor-normalized counts plus one"
+      cat("For the first ", summary$pair_effects$plotted, " ranked genes shown above, each dot is one pair’s value in ",
+          plain(contrast_labels[["numerator"]]), " minus its value in ", plain(contrast_labels[["denominator"]]), " on the ", scale,
+          " scale. Diamonds mark the mean and bars show nominal 95% t intervals where at least two pairs contribute. ",
+          "These summaries describe the observed pair differences. The paired model estimates and false discovery rates are in the download.\n\n", sep = "")
+    }
+  }
+}
+```
+
+## Publication and metadata check
+
+```{r}
+#| results: asis
+publication <- cohort$publication_review
+if (length(publication)) {
+  for (i in seq_len(nrow(publication))) {
+    row <- publication[i, ]
+    cat("- **", plain(row$check), " · ", plain(row$status), ".** ", plain(row$finding), sep = "")
+    if (!is.null(row$source) && !is.na(row$source)) cat(" [Source](<", row$source, ">)", sep = "")
+    cat("\n")
+  }
+  cat("\n")
+} else {
+  cat("Publication review was not recorded for this run.\n\n")
+}
+```
+
+## Sources and downloads
+
+```{r}
+#| results: asis
+cat("[GEO study](", cohort$sources$series, ") · [Sample records](", cohort$sources$metadata, ")", sep = "")
+if (!is.null(author$method)) cat(" · [Author count matrix](", author$url, ")", sep = "")
+if (!is.null(cohort$sources$counts)) {
+  label <- if (length(cohort$count_fixture)) "Original public matrix" else "NCBI count matrix"
+  cat(" · [", label, "](", cohort$sources$counts, ")", sep = "")
+}
+if (!is.null(cohort$sources$gene_annotation)) cat(" · [NCBI Gene symbol mapping](", cohort$sources$gene_annotation, ")", sep = "")
+for (paper in unlist(cohort$sources$papers)) cat(" · [Study paper](", paper, ")", sep = "")
+cat("\n\n")
+```
+
+```{r}
+htmltools::tags$a(
+  href = paste0("data:application/zip;base64,", base64enc::base64encode("analysis-tables.zip")),
+  download = "analysis-tables.zip",
+  "Download the full tables and run record (.zip)"
+)
+```
+
+R `r cohort$software$R` · Quarto `r cohort$software$Quarto``r if (summary$status == "fit") paste0(" · ", summary$method, " ", summary$method_version)`
+
+The archive includes the reviewed plan, sample decisions, count QC, PCA coordinates, gene results when fitted, input hashes and R session information. Rerun the workflow with the saved GEO inputs and plan to repeat the fit.

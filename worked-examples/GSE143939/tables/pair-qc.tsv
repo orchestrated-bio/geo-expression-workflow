@@ -1,0 +1,6 @@
+unit	denominator	numerator	pc1_shift	pc2_shift	pc_distance	pair_corr_all	pair_corr_top500	depth_ratio	min_count_millions	max_rrna_pct	sex_denominator	sex_numerator	sex_concordant	qc_flag
+GDX	GSM4276877	GSM4276871	65.268	-4.718	65.438	0.5904	0.7622	1.31	16.62	35.05	male	male	TRUE	ok
+DX	GSM4276878	GSM4276872	59.298	20.217	62.65	0.6555	0.8273	1.12	21.78	31.81	female	female	TRUE	ok
+QXQ	GSM4276880	GSM4276874	71.8	-6.259	72.072	0.7059	0.797	1.18	21.99	21.45	male	male	TRUE	ok
+XCZ	GSM4276881	GSM4276875	57.049	10.188	57.952	0.6878	0.8383	1.28	20.21	29.18	female	female	TRUE	ok
+ZGT	GSM4276882	GSM4276876	80.955	-1.395	80.967	0.7527	0.8605	1.09	23.31	36.58	male	male	TRUE	ok
