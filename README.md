@@ -2,11 +2,15 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24792796.svg)](https://doi.org/10.5281/zenodo.24792796)
 
-Validated agentic skills, reproducible Python/R runtime, benchmark datasets, and worked clinical examples accompanying our white paper **[How to trust AI for bioinformatics](whitepaper/whitepaper.md)** ([PDF](whitepaper/How-to-Trust-AI-for-Bioinformatics.pdf)).
+Validated agentic skills, reproducible Python/R runtime, benchmark datasets, and worked clinical examples accompanying our white paper **[How to trust AI for bioinformatics](https://orchestrated.bio/white-papers/geo-expression-workflow/)** ([Markdown](whitepaper/whitepaper.md) · [PDF](whitepaper/How-to-Trust-AI-for-Bioinformatics.pdf)).
+
+<p align="center">
+  <img src="whitepaper/images/drugadopt-validated-workflows.gif" width="540" alt="Animated overview of DrugAdopt validated workflows for public GEO gene expression analysis" />
+</p>
 
 ## What is in this repository
 
-- **[White paper](whitepaper/whitepaper.md)** ([PDF](whitepaper/How-to-Trust-AI-for-Bioinformatics.pdf)): Workflow design, four-panel visual audit, and seven-model benchmark results (644 total runs across study design, raw GEO coding, and visual QC).
+- **[White paper](https://orchestrated.bio/white-papers/geo-expression-workflow/)** ([Markdown](whitepaper/whitepaper.md) · [PDF](whitepaper/How-to-Trust-AI-for-Bioinformatics.pdf)): Workflow design, four-panel visual audit, and seven-model benchmark results (644 total runs across study design, raw GEO coding, and visual QC).
 - **[Technical supplement](whitepaper/technical-supplement.md)** and **[benchmark results](whitepaper/benchmark-results/README.md)**: Validation framework, DESeq2/edgeR/limma-voom sensitivity checks, planted-fault limits, and all 644 per-run benchmark TSVs.
 - **[Workflow](workflow/README.md)**: Five modular agent skills (`geo-study-intake`, `geo-analysis-design`, `geo-paired-fit`, `geo-analysis-report`, `geo-report-review`), shared Python/R runtime, and 37 offline unit tests.
 - **[Worked examples](worked-examples/README.md)**: Nine clinical NCBI GEO studies including the 32-patient HBV liver cancer study ([GSE138485](worked-examples/GSE138485/README.md)), colorectal tumor reference ([GSE143939](worked-examples/GSE143939/README.md)), cached inputs, QC verification sheets, and rendered HTML reports.

@@ -15,7 +15,8 @@ authors:
     affiliation: "Orchestrated Biosciences"
   - family-names: Narayan
     given-names: Prakash
-    affiliation: "Orchestrated Biosciences"
+    affiliation: "Orchestrated Biosciences; Nodes & Edges LLC"
+    orcid: "https://orcid.org/0009-0005-8651-4583"
 repository-code: "https://github.com/orchestrated-bio/geo-expression-workflow"
 url: "https://orchestrated.bio/drugadopt"
 license: "PolyForm-Noncommercial-1.0.0"
